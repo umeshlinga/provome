@@ -1,0 +1,183 @@
+{
+  "decline": "That's outside what this site documents.",
+  "chunks": [
+    {
+      "id": "ece",
+      "source": "/methods/calibration/",
+      "title": "Calibration — ECE of the final model",
+      "keywords": [
+        "ece",
+        "calibration error",
+        "expected calibration error",
+        "final model"
+      ],
+      "answer": "The final model's expected calibration error is ECE 0.025 (AUROC 0.970, Brier 0.062). ECE is computed in 10 equal-width bins as the bin-size-weighted average gap between mean predicted probability and observed fraction pathogenic."
+    },
+    {
+      "id": "recovery-how",
+      "source": "/methods/evaluation/",
+      "title": "Evaluation method — how recovery works",
+      "keywords": [
+        "how does recovery work",
+        "re-grounding",
+        "regrounding",
+        "recovery work",
+        "overlay dismissal",
+        "retry budget"
+      ],
+      "answer": "When a step fails — target not found, an action error, or a postcondition not met — recovery does three things. Re-grounding: the target is looked up again in a fresh snapshot with fallback strategies instead of the exact text or id. Overlay dismissal: if another element intercepts pointer events, the agent clicks the overlay's dismiss control and retries. Retry budget: at most 2 retries per step, then the task fails and the failure is reported as-is."
+    },
+    {
+      "id": "isotonic",
+      "source": "/methods/calibration/",
+      "title": "Calibration — isotonic vs Platt",
+      "keywords": [
+        "isotonic",
+        "how does calibration work",
+        "platt",
+        "calibrated"
+      ],
+      "answer": "Two calibration maps are compared: Platt scaling and isotonic regression, each fitted on train data only — never on the test set. Platt fitted on the training window made probabilities worse on the temporal test (ECE 0.040 uncalibrated → 0.157). Isotonic calibration fitted on the train holdout is the map the final model ships, at ECE 0.025."
+    },
+    {
+      "id": "pergene",
+      "source": "/methods/calibration/",
+      "title": "Calibration — per-gene, worst first",
+      "keywords": [
+        "per gene",
+        "per-gene",
+        "worst gene",
+        "ush2a",
+        "gene calibration"
+      ],
+      "answer": "Calibration is reported per gene for the 24 genes with n ≥ 50 scored test variants, ordered worst first. 23 sit between 0.005 and 0.154; USH2A, at 0.204, is a calibration failure by the project's own standard and stays in the table."
+    },
+    {
+      "id": "temporal-how",
+      "source": "/methods/temporal-evaluation/",
+      "title": "Temporal evaluation — the freeze/test design",
+      "keywords": [
+        "temporal",
+        "freeze",
+        "frozen",
+        "cutoff",
+        "random split",
+        "leak",
+        "leakage"
+      ],
+      "answer": "Classifications are frozen at the Jan 2024 cutoff: train on the 1,103,657 variants labelled at the cutoff, test only on the 27,748 variants reclassified after it. Random splits leak — a reclassified variant reappears, with the scores used to reclassify it as features, in both train and test. A near-duplicate guard removes test rows sharing gene + name with train; it removed 0 rows in this build."
+    },
+    {
+      "id": "scoring",
+      "source": "/methods/evaluation/",
+      "title": "Evaluation method — scoring rules",
+      "keywords": [
+        "scoring",
+        "postcondition",
+        "how is a task scored",
+        "pass fail",
+        "attempts counted"
+      ],
+      "answer": "Every step of every task carries an explicit postcondition written against the page: visible text, row counts, field values, checked state. A task passes only when every step's postcondition holds — no partial credit. Each run writes a raw run file recording success, steps, attempts, recoveries used, and the recorded error for a failure. In Evaluation v1.0, total attempts were 185 with recovery on and 171 off."
+    },
+    {
+      "id": "contact",
+      "source": "/",
+      "title": "Provome — contact",
+      "keywords": [
+        "contact",
+        "get in touch",
+        "linkedin",
+        "reach out"
+      ],
+      "answer": "Use the Contact section on the Provome home page — it links to LinkedIn, which is the fastest route for questions about the systems, the methods, or the results. This site does not publish an email address."
+    },
+    {
+      "id": "methods-overview",
+      "source": "/methods/evaluation/",
+      "title": "Methods library — overview",
+      "keywords": [
+        "methods",
+        "methods library",
+        "documentation"
+      ],
+      "answer": "The methods library documents how the results were produced, in the projects' own terms: Evaluation (the ablation design and scoring rules), Calibration (isotonic calibration and per-gene reporting, worst first), and Temporal evaluation (the freeze/test design behind the variant results). Each product page links to all three."
+    },
+    {
+      "id": "tools",
+      "source": "/tools/",
+      "title": "Tools — the directory",
+      "keywords": [
+        "tools",
+        "tool directory",
+        "what tools",
+        "normaliser",
+        "normalize a variant",
+        "gene explorer",
+        "explore a gene",
+        "saved runs",
+        "recent batches",
+        "on this device"
+      ],
+      "answer": "The tools directory lists every usable tool in one place: the variant report (one variant, cited or declined), the batch evidence pack (paste a list, expand a gene, or upload a variant-list file), the variant normaliser (any spelling in — the cleaned form and its universe status out), the gene explorer (one gene's counts, its published calibration where one exists, and its variants), web-agent's live run and public-page mode, and Ask Provome itself. Completed batches are also listed under Recent batches in the visitor's own browser — saved on that device, not on a server."
+    },
+    {
+      "id": "literature",
+      "source": "/tools/",
+      "title": "Tools — literature panel (PubMed)",
+      "keywords": [
+        "literature",
+        "pubmed",
+        "papers",
+        "articles about a variant",
+        "pmid"
+      ],
+      "answer": "Live-evidence mode also retrieves literature: for the variant being looked up, the agent searches PubMed and shows the matching records — title, journal, year and a linked PMID — as retrieved citations, alongside the current ClinVar and gnomAD records. Retrieval only: no score is attached and nothing is claimed about what a paper concludes; when the lookup cannot be completed, the panel says the literature lookup is unavailable."
+    },
+    {
+      "id": "ngs-what",
+      "source": "/ngs-pipeline-atlas/",
+      "title": "NGS Pipeline Atlas — what it is",
+      "keywords": [
+        "ngs pipeline atlas",
+        "nextflow pipeline",
+        "pipeline atlas",
+        "bacterial whole-genome",
+        "prjna234495",
+        "e. coli cohort",
+        "variant calling pipeline"
+      ],
+      "answer": "The NGS Pipeline Atlas is a reproducible Nextflow pipeline for bacterial whole-genome sequencing: paired-end reads in, per-sample QC-gated variant calls out. It ran on ENA study PRJNA234495 — Escherichia coli K-12 resequencing — against the MG1655 reference NC_000913.3, through MD5-verified fetch, a read-pair sanitize stage, FastQC and fastp, BWA-MEM alignment, per-sample QC gates, bcftools calling, and a cohort report written by the project's own Python."
+    },
+    {
+      "id": "ngs-gates",
+      "source": "/ngs-pipeline-atlas/",
+      "title": "NGS Pipeline Atlas — the QC gates and the cohort outcome",
+      "keywords": [
+        "ngs qc gates",
+        "coverage gate",
+        "gate thresholds",
+        "badinput01",
+        "stopped at the gate",
+        "samples passed the gates",
+        "ngs cohort"
+      ],
+      "answer": "The gates are fixed thresholds set before the cohort run: mean coverage at least 10.0x, at least 80% of reads mapped, at least 70% Q30 bases. Of 33 samples attempted, 27 passed all three gates and went on to variant calling; 6 stopped, every one on the coverage gate — the deliberate bad input BADINPUT01 at 0.01x and five genuine samples between 8.82x and 9.99x. A stopped sample's BAM is removed inside the gate step and it is never called."
+    },
+    {
+      "id": "ngs-repro",
+      "source": "/ngs-pipeline-atlas/",
+      "title": "NGS Pipeline Atlas — reproducibility and the sanitize stage",
+      "keywords": [
+        "ngs reproducibility",
+        "byte-identical reports",
+        "ngs two runs",
+        "cohort reports identical",
+        "sanitize pairs",
+        "corrupt pairs dropped",
+        "ngs md5"
+      ],
+      "answer": "The pipeline was executed twice end to end in fully separate directories, with no result reused from the first run's cache. The two cohort reports are byte-identical (MD5 822aad36…), all 27 per-sample variant tables are byte-identical, and the sanitize totals match exactly: 27,175,960 read pairs processed, 104,684 corrupt pairs dropped (0.39%) — corruption found inside the archive's own MD5-authentic files and removed at read level."
+    }
+  ]
+}
