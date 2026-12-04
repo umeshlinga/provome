@@ -294,7 +294,7 @@
       <img class="wordmark-img" src="/provome/assets/brand/provome-wordmark-v2.webp" alt="PROVOME" width="560" />
       <p class="eyebrow">Rare disease variant evidence · Research Use Only</p>
       <h1>Every variant, <span class="grad">judged by its evidence.</span></h1>
-      <p class="house">Provome is an evidence agent for rare disease research teams. It gives a calibrated score only where the evidence supports one, cites the record behind every claim, and declines where the evidence is thin.</p>
+      <p class="house">Provome is an evidence agent for rare disease research teams. It gives a calibrated score only where the evidence supports one, cites the record behind every claim, and declines where the evidence is thin. Provome is focused on Human rare-disease variants; the Animal, Plant and Drug Discovery lines are frozen and are not claimed as covered.</p>
       <div class="cta-row">
         <a class="btn" href="#app">Start free</a>
         <a class="btn ghost" href="#demo">Book a demo</a>
@@ -316,7 +316,7 @@
       <div class="app-body">
         <p class="app-tag">Every variant, judged by its evidence.</p>
         <div class="app-stats">
-          <div class="app-stat"><b class="tnum">0.970</b><span>AUROC on scored variants</span></div>
+          <div class="app-stat"><b class="tnum">0.970</b><span>AUROC of the GBM+R variant model on scored variants</span></div>
           <div class="app-stat"><b class="tnum">0.025</b><span>ECE (calibration)</span></div>
           <div class="app-stat"><b class="tnum">10,357 of 27,748</b><span>variants scored (37.3%)</span></div>
           <div class="app-stat"><b class="tnum">Declines</b><span>when the evidence is thin</span></div>
@@ -348,7 +348,7 @@
     </div>
     <div class="method-panel rv">
       <p class="lead"><strong>The rule behind everything here is cite-or-decline.</strong> A variant report is only as good as the evidence it can point to. When the evidence is thin, declining is the correct answer — and it is the answer the Variant Evidence Agent gives 17,391 times out of 27,748.</p>
-      <p class="lead">Calibration is reported alongside discrimination: the final model reaches AUROC 0.970 with a calibration error of ECE 0.025, measured on the 10,357 variants it scored out of the 27,748 in the frozen temporal test set — a test set the model never trained on.</p>
+      <p class="lead">Calibration is reported alongside discrimination: the GBM+R model (gradient boosting over AlphaMissense, gene prior and REVEL) reaches AUROC 0.970 with a calibration error of ECE 0.025, measured on the 10,357 variants it scored out of the 27,748 in the frozen temporal test set — a test set the model never trained on.</p>
       <div class="cta-row">
         <a class="btn" href="/provome/methods/temporal-evaluation/">Temporal evaluation ›</a>
         <a class="btn ghost" href="/provome/methods/calibration/">Calibration ›</a>
@@ -363,7 +363,7 @@
     <h2 class="rv">Tested on the future, not the training set</h2>
     <p class="sec-sub rv">Most variant tools are tested on data they were tuned on. Provome’s headline numbers come from a temporal split: the model was fitted on ClinVar as frozen in January 2024, and tested on variants whose classifications were made or changed after that freeze — a test set the model never trained on. A temporal split cannot leak the way a random split does.</p>
     <div class="method-panel rv">
-      <p class="lead"><strong>AUROC 0.970</strong>, measured on the 10,357 variants the model scored out of the 27,748-variant temporal test set — with a calibration error of <strong>ECE 0.025</strong> on the same scored variants: when the model says 0.80, it is right about 80% of the time.</p>
+      <p class="lead"><strong>AUROC 0.970</strong>, measured on the 10,357 variants the GBM+R model scored out of the 27,748-variant temporal test set — with a calibration error of <strong>ECE 0.025</strong> on the same scored variants: when the model says 0.80, it is right about 80% of the time.</p>
       <p class="lead">Coverage is <strong>37.3%</strong>. The model scores the missense variants that carry predictor scores and declines the rest — most of them non-missense variants with no predictor score at all — rather than inventing a probability.</p>
       <p class="lead">Every claim in an evidence report cites the record retrieved for it. Where the evidence is too thin to support a claim, the system declines — and the decline is shown as a decline, never dressed up as a result. <strong>Cite-or-decline.</strong></p>
       <div class="cta-row">
@@ -380,7 +380,7 @@
           <tr><td>From-scratch MLP + isotonic</td><td class="n">10,373</td><td class="n">0.947</td><td class="n">0.013</td><td class="n">0.090</td></tr>
           <tr><td>M2+R (AlphaMissense + gene prior + REVEL) + isotonic</td><td class="n">10,357</td><td class="n">0.968</td><td class="n">0.023</td><td class="n">0.066</td></tr>
           <tr><td>Random forest + REVEL + isotonic</td><td class="n">10,357</td><td class="n">0.970</td><td class="n">0.024</td><td class="n">0.063</td></tr>
-          <tr><td>GBM+R (gradient boosting + REVEL) + isotonic — the final model</td><td class="n">10,357</td><td class="n">0.970</td><td class="n">0.025</td><td class="n">0.062</td></tr>
+          <tr><td>GBM+R (gradient boosting + REVEL) + isotonic — the research-best model; not commercially offered while REVEL&rsquo;s licence is unconfirmed</td><td class="n">10,357</td><td class="n">0.970</td><td class="n">0.025</td><td class="n">0.062</td></tr>
         </tbody>
       </table></div>
       <p class="val-note">Measured on the same temporal test set; every row is labelled with its own n.</p>

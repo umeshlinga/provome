@@ -276,9 +276,9 @@
     <p style="margin-top:18px"><span style="display:inline-block;background:#e8f4ec;color:#0b7a37;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px">VariantEvidenceBench &#183; Live results</span> <span style="display:inline-block;background:#f5f5f7;color:#424245;font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px">Results from runs completed October 2026</span></p>
     <div class="stats">
       <div class="stat"><b>27,748</b><span>variants in the temporal test set, uncertain at the January 2024 freeze and later reclassified</span></div>
-      <div class="stat"><b>0.9705</b><span>AUROC of the live model, on the 10,357 variants it scored</span></div>
-      <div class="stat"><b>37.3%</b><span>coverage of the live model. The rest is declined, not guessed</span></div>
-      <div class="stat"><b>17,391</b><span>variants declined by the live model under the cite-or-decline bar (62.7%)</span></div>
+      <div class="stat"><b>0.9705</b><span>AUROC of the GBM+R research model, on the 10,357 variants it scored</span></div>
+      <div class="stat"><b>37.3%</b><span>coverage of the GBM+R model. The rest is declined, not guessed</span></div>
+      <div class="stat"><b>17,391</b><span>variants declined by the GBM+R model under the cite-or-decline bar (62.7%)</span></div>
     </div>
   </header>
 
@@ -304,7 +304,7 @@
             <td data-label="AUROC">0.9705</td>
             <td data-label="ECE">0.0248</td>
             <td data-label="Brier">0.0625</td>
-            <td data-label="Status">Live, adopted</td>
+            <td data-label="Status">Research result — not commercially offered (REVEL licence unconfirmed)</td>
           </tr>
           <tr>
             <td data-label="Rank">2</td>
@@ -361,7 +361,7 @@
     </div>
     <p class="table-note"><strong>Coverage</strong> is n scored divided by the full 27,748-variant test set, so rows that score different subsets can be compared on coverage as well as quality. Ranks order the rows by AUROC as published in the model reports. Each row keeps its own n, because a score on a small or differently composed subset is not the same claim as a score on the full set.</p>
     <div class="rule-box" style="margin-top:18px">
-      <p><strong>Candidate caveat, read before comparing row 6 with row 1.</strong> The overall AUROC, ECE and Brier of the candidate are NOT comparable to the live line as quality claims: they average over a much larger, differently-composed summarised set. The live model only ever scores the both-predictor subset. Row 6 is a coverage candidate under evaluation, not a deployed model and not a quality improvement claim.</p>
+      <p><strong>Candidate caveat, read before comparing row 6 with row 1.</strong> The overall AUROC, ECE and Brier of the candidate are NOT comparable to the GBM+R line as quality claims: they average over a much larger, differently-composed summarised set. The GBM+R model only ever scores the both-predictor subset. Row 6 is a coverage candidate under evaluation, not a deployed model and not a quality improvement claim.</p>
     </div>
     <p class="table-note" style="margin-top:16px"><strong>Reference baseline, not ranked.</strong> AlphaMissense alone (raw score) on the same temporal test, scored missense variants only: n 10,373, AUROC 0.921, ECE 0.040, Brier 0.113. Source: the earlier single-feature model report in the project record. It is shown so the ensemble rows can be read against the single predictor they build on.</p>
   </section>
@@ -380,7 +380,7 @@
     <div class="items">
       <div class="item">
         <h3>The cite-or-decline bar</h3>
-        <p>The live model gives a probability only where the evidence for that variant meets a minimum bar of 3 evidence items. Below that bar it declines. On this test set it declined 17,391 of 27,748 variants (62.7%). A decline is the correct output where the evidence is thin, and it is published here at the same size as the accuracy numbers.</p>
+        <p>The GBM+R model gives a probability only where the evidence for that variant meets a minimum bar of 3 evidence items. Below that bar it declines. On this test set it declined 17,391 of 27,748 variants (62.7%). A decline is the correct output where the evidence is thin, and it is published here at the same size as the accuracy numbers.</p>
       </div>
       <div class="item">
         <h3>A failed lookup is never evidence</h3>
@@ -455,7 +455,7 @@
           <li><strong>Labels are partly predictor-influenced.</strong> Post-cutoff reclassification labels are themselves partly influenced by predictor scores. This inflates the apparent performance of all rows, the live row included, and it is stated here rather than corrected away.</li>
           <li><strong>Small tranches are not interpretable.</strong> The AM-only test cell in the candidate run has n of 16. Its metrics are reported in the run record for completeness and are not interpretable at that size, so no row for it appears in the leaderboard. The T2 row, at n 666, is labelled adopt with caution for the same reason.</li>
           <li><strong>T3 sees less signal.</strong> Tranche T3 discrimination is inherently weaker than the missense predictor tranches, because allele frequency, consequence and a gene prior cannot see missense-specific signal. Its numbers are published as they are.</li>
-          <li><strong>Coverage and quality trade off.</strong> The live model scores 37.3% of the test set. The candidate stack reaches 99.5% coverage on a differently composed set. Higher coverage is not, by itself, a better model.</li>
+          <li><strong>Coverage and quality trade off.</strong> The GBM+R model scores 37.3% of the test set. The candidate stack reaches 99.5% coverage on a differently composed set. Higher coverage is not, by itself, a better model.</li>
         </ul>
       </div>
     </div>

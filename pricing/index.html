@@ -266,7 +266,7 @@
   <header class="hero">
     <p class="kicker">Provome · Pricing</p>
     <h1>Plans that scale <span>with your variants</span></h1>
-    <p class="subtitle">Start free. Upgrade when your lab needs more volume, a shared workspace, or API access. Every plan runs the same calibrated model, validated on a temporal ClinVar split — every claim cited, or an honest decline.</p>
+    <p class="subtitle">Start free. Upgrade when your lab needs more volume, a shared workspace, or API access. Every plan runs the same calibrated model — the no-REVEL ensemble (AlphaMissense + gene prior), validated on a temporal ClinVar split — every claim cited, or an honest decline.</p>
   </header>
 
   <div class="rule-box">
@@ -351,7 +351,7 @@
       </div>
       <div class="item">
         <h3>How accurate is it?</h3>
-        <p>On variants reclassified after a January 2024 ClinVar freeze, the model reaches AUROC 0.970 on the 10,357 variants it scores (37.3% of the 27,748-variant test set). Full results, including where it fails, are on the <a href="/provome/validation/">Validation page</a>.</p>
+        <p>On variants reclassified after a January 2024 ClinVar freeze, the model behind every plan — AlphaMissense + gene prior, no REVEL — reaches AUROC 0.958 on the 10,373 variants it scores. A higher-scoring research model (GBM+R, AUROC 0.970) uses REVEL scores; while REVEL&rsquo;s commercial licence is unconfirmed, that model is not offered on any plan. Full results, including where it fails, are on the <a href="/provome/validation/">Validation page</a>.</p>
       </div>
     </div>
   </section>
