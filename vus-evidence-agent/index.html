@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>Variant Evidence Agent — Provome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfbfd;
+    --surface:#ffffff;
+    --surface-2:#f5f5f7;
+    --ink:#1d1d1f;
+    --ink-2:#424245;
+    --muted:#6e6e73;
+    --line:#e6e6e8;
+    --line-strong:#d2d2d7;
+    --accent:#0b7a37;
+    --accent-strong:#095c2a;
+    --accent-bright:#17a34a;
+    --accent-soft:#e9f6ee;
+    --amber:#b45309;
+    --amber-bg:#fdf3e0;
+    --red:#b91c1c;
+    --red-bg:#fdf0f0;
+    --red-line:#f0c4c4;
+    --code-bg:#111613;
+    --code-ink:#e8ede9;
+    --code-mute:#9aa79d;
+    --code-green:#86efac;
+    --code-amber:#fcd34d;
+    --link:#0b7a37;
+    --shadow:0 10px 34px rgba(20,40,26,.07),0 2px 8px rgba(20,40,26,.05);
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  @media(max-width:560px){ .wrap{padding:0 18px} body{font-size:16px} }
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+  .bar-in{max-width:980px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;gap:28px}
+  @media(max-width:560px){ .bar-in{padding:0 18px;gap:16px} }
+  .wordmark{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);flex:none}
+  .wordmark:hover{text-decoration:none}
+  .bar-nav{display:flex;gap:24px;margin-left:auto}
+  .bar-nav a{font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+  .bar-nav a:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:640px){ .bar-nav{display:none} }
+  .bar-btn{flex:none;margin-left:auto;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;padding:8px 18px;border-radius:980px;white-space:nowrap}
+  @media(min-width:641px){ .bar-btn{margin-left:0} }
+  .bar-btn:hover{background:var(--accent-strong);text-decoration:none}
+  .subnav{border-top:1px solid var(--line)}
+  .sub-in{max-width:980px;margin:0 auto;padding:0 24px}
+  @media(max-width:560px){ .sub-in{padding:0 18px} }
+  .subnav nav{display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:9px 0;scrollbar-width:none}
+  .subnav nav::-webkit-scrollbar{display:none}
+  .subnav nav a{color:var(--muted);font-size:12.5px;flex:none}
+  .subnav nav a:hover{color:var(--ink);text-decoration:none}
+
+  /* Buttons */
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-size:16.5px;font-weight:600;padding:13px 28px;border-radius:980px;line-height:1.2}
+  .btn:hover{background:var(--accent-strong);text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--accent);padding:13px 10px;font-weight:500}
+  .btn.ghost:hover{background:transparent;text-decoration:underline}
+  .cta-row{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+
+  /* Hero */
+  .hero{padding:72px 0 10px}
+  .kicker{font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--accent);margin:0 0 16px}
+  h1{font-size:clamp(48px,8vw,80px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:0}
+  h1 span{display:block;background:linear-gradient(92deg,var(--accent) 10%,var(--accent-bright) 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .subtitle{font-size:clamp(20px,3.2vw,26px);line-height:1.4;font-weight:500;color:var(--ink-2);margin:22px 0 0;max-width:700px}
+  .subtitle em{font-style:italic}
+  .rule-box{margin-top:30px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 28px}
+  .rule-box p{margin:0;font-size:17.5px;line-height:1.6;color:var(--ink-2)}
+  .rule-box strong{font-weight:700;color:var(--ink)}
+  .hero .cta-row{margin-top:30px}
+  .byline{margin-top:24px;display:flex;gap:10px 14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .byline a{color:var(--ink-2)}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:40px 0 0}
+  @media(max-width:760px){ .stats{grid-template-columns:1fr 1fr} }
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px 20px 20px}
+  .stat b{display:block;font-size:clamp(27px,3.4vw,36px);line-height:1.05;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .stat span{display:block;margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+
+  /* Sections */
+  section{padding:64px 0 8px;scroll-margin-top:120px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  h2{font-size:clamp(30px,4.6vw,42px);line-height:1.12;letter-spacing:-.025em;margin:0;font-weight:700}
+  h3{font-size:17.5px;line-height:1.3;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+  p{margin:0 0 16px;color:var(--ink-2)}
+  p strong, li strong{color:var(--ink)}
+  .lead{font-size:19px;line-height:1.6;color:var(--ink-2)}
+  ul{margin:0 0 16px;padding-left:22px;color:var(--ink-2)}
+  li{margin-bottom:8px}
+  code{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:.88em;background:var(--surface-2);padding:1px 6px;border-radius:5px;color:var(--ink)}
+
+  /* Sub-blocks inside a section */
+  .items{margin-top:8px}
+  .item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;margin-bottom:16px}
+  .item p:last-child{margin-bottom:0}
+  @media(max-width:560px){ .item{padding:22px 20px} }
+
+  /* Coverage bar */
+  .coverage{margin:22px 0 6px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px}
+  .coverage-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;margin-bottom:14px;color:var(--ink-2)}
+  .coverage-head b{font-variant-numeric:tabular-nums}
+  .bar{display:flex;height:14px;overflow:hidden;border-radius:980px;background:var(--surface-2)}
+  .bar i{display:block;height:100%}
+  .bar .reported{background:var(--accent);width:37.3%}
+  .bar .declined{background:repeating-linear-gradient(45deg,var(--line-strong) 0 6px,transparent 6px 12px);width:62.7%}
+  .bar-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+
+  /* Code / report blocks */
+  .report{margin:18px 0 22px;background:var(--code-bg);color:var(--code-ink);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .report-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #262b27;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--code-mute)}
+  .report-head .pill{display:inline-flex;align-items:center;gap:7px}
+  .pill i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .pill.green i{background:var(--code-green)}
+  .pill.amber i{background:var(--code-amber)}
+  .report pre{margin:0;padding:20px 18px 22px;white-space:pre-wrap;word-break:break-word;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.8px;line-height:1.7;color:var(--code-ink)}
+  .report pre .hl-green{color:var(--code-green);font-weight:600}
+  .report pre .hl-amber{color:var(--code-amber);font-weight:600}
+  .report pre .dim{color:var(--code-mute)}
+  .caption{font-size:13.5px;color:var(--muted);margin-top:-8px}
+  .cmd{background:var(--code-bg);color:var(--code-ink);border-radius:14px;padding:18px 20px;margin:0 0 18px;overflow-x:auto;box-shadow:var(--shadow)}
+  .cmd pre{margin:0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.75;white-space:pre;color:var(--code-ink)}
+  .cmd pre .dim{color:var(--code-mute)}
+
+  /* ECE cards */
+  .ece-track{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:22px 0}
+  @media(max-width:700px){ .ece-track{grid-template-columns:1fr} }
+  .ece-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .ece-card.bad{border-color:var(--red-line)}
+  .ece-card.good{border-color:var(--accent)}
+  .ece-card label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  .ece-card b{font-size:31px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .ece-card small{display:block;margin-top:9px;font-size:13px;line-height:1.45;color:var(--muted)}
+
+  /* Table */
+  .table-wrap{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:6px;margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  thead th{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:14px 18px;border-bottom:1px solid var(--line-strong);color:var(--muted);font-weight:600;background:var(--surface-2)}
+  thead th:first-child{text-align:left}
+  tbody td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:right;font-family:"IBM Plex Mono",monospace;font-size:14px}
+  tbody td:first-child{text-align:left;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14.5px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.final{background:var(--accent-soft)}
+  tbody tr.final td{font-weight:600;color:var(--ink)}
+  tbody tr.final td:first-child{font-weight:700}
+  .badge{display:inline-block;margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:2px 7px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+  @media(max-width:640px){
+    thead{display:none}
+    tbody tr{display:block;padding:14px 16px;border-bottom:1px solid var(--line)}
+    tbody tr:last-child{border-bottom:none}
+    tbody td{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border:none;text-align:right}
+    tbody td:first-child{display:block;text-align:left;font-weight:700;padding-bottom:8px}
+    tbody td::before{content:attr(data-label);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left}
+    tbody td:first-child::before{content:none}
+  }
+  .table-note{font-size:13.5px;color:var(--muted);margin-top:10px}
+  .table-note strong{color:var(--ink-2)}
+
+  /* Panels */
+  .panel{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
+  .panel h3{margin-bottom:10px}
+  .panel p{font-size:15.5px;margin:0}
+  .panel .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:10px}
+
+  /* Model analysis charts */
+  .chart-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:18px 0 8px}
+  .chart-box canvas{width:100%;height:auto;display:block}
+  .chart-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:18px 0 4px}
+  .chart-controls label{font-size:14px;color:var(--muted)}
+  .chart-controls select{padding:10px 12px;font:inherit;font-size:15px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+  .chart-controls select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .chart-cap{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);margin:10px 0 22px;line-height:1.55}
+  .chart-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);margin:2px 0 6px}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+
+  /* Variant lookup */
+  .lookup-box input{width:100%;padding:14px 18px;font:inherit;font-size:16px;border:1px solid var(--line-strong);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  .lookup-box input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .lookup-status{font-size:14px;color:var(--muted);margin:12px 0 4px;min-height:1.4em}
+
+  footer{margin-top:72px;border-top:1px solid var(--line-strong);padding:34px 0 48px}
+  footer .name{font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:0 0 8px}
+  footer p{font-size:14.5px}
+  footer .links{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:16px;font-size:14px}
+/* provome-build:brand-css:start */
+  .wordmark{display:inline-flex;align-items:center;gap:9px}
+  .brand-mark{width:38px;height:38px;flex:none;display:block;background:#fff;border:1px solid var(--line,#e6e6e8);border-radius:9px}
+  .hero-mark{display:block;width:132px;height:132px;margin:0 auto 26px;background:#fff;border:1px solid var(--line,#e6e6e8);border-radius:30px}
+/* provome-build:brand-css:end */
+</style>
+<!-- provome-build:head:start -->
+<meta name="description" content="Variant Evidence Agent by Provome (research demo): calibrated VUS reclassification — the GBM+R research model, AUROC 0.970 measured on the 10,357 scored variants of a 27,748-variant temporal test (ECE 0.025) — with cited evidence or an explicit decline." />
+<link rel="canonical" href="https://provome.github.io/vus-evidence-agent/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Provome" />
+<meta property="og:title" content="Variant Evidence Agent — Provome" />
+<meta property="og:description" content="Variant Evidence Agent by Provome (research demo): calibrated VUS reclassification — the GBM+R research model, AUROC 0.970 measured on the 10,357 scored variants of a 27,748-variant temporal test (ECE 0.025) — with cited evidence or an explicit decline." />
+<meta property="og:url" content="https://provome.github.io/vus-evidence-agent/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "ResearchApplication", "brand": {"@type": "Brand", "name": "Provome"}, "description": "Variant Evidence Agent by Provome (research demo): calibrated VUS reclassification — the GBM+R research model, AUROC 0.970 measured on the 10,357 scored variants of a 27,748-variant temporal test (ECE 0.025) — with cited evidence or an explicit decline.", "name": "Variant Evidence Agent", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Provome"}, "url": "https://provome.github.io/vus-evidence-agent/"}</script>
+<!-- provome-build:head:end -->
+<!-- provome-build:brand-head:start -->
+<link rel="icon" type="image/png" sizes="16x16" href="/provome/assets/brand/favicon-16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/provome/assets/brand/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/provome/assets/brand/favicon-48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/provome/assets/brand/favicon-180.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="/provome/assets/brand/favicon-512.png" />
+<!-- provome-build:brand-head:end -->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="bar-in">
+    <a class="wordmark" href="/provome/"><img class="brand-mark" src="/provome/assets/brand/provome-logo-3d.webp" alt="Provome" width="38" height="38" />Provome</a>
+    <nav class="bar-nav" aria-label="Products">
+      <a href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Variant Evidence Agent</a>
+      <a href="/provome/web-agent/">web-agent</a>
+    </nav>
+    <a class="bar-btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the live application</a>
+  </div>
+  <div class="subnav">
+    <div class="sub-in">
+      <nav aria-label="Sections">
+        <a href="#problem">Problem</a>
+        <a href="#data">Data</a>
+        <a href="#temporal">Temporal split</a><!-- provome-build:subnav -->
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#calibration-drawn">Calibration, drawn</a>
+        <a href="#analysis">Model analysis</a>
+        <a href="#agent">The agent</a>
+        <a href="#lookup">Look up a variant</a>
+        <a href="#limits">Limits</a>
+        <a href="#dossier">Validation dossier</a>
+        <a href="#run">Run it</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<p class="notice" style="margin:16px 0;padding:12px 16px;border:1px solid #f0c4c4;background:#fdf3e0;border-radius:12px;font-size:15px">Research demo. The model on this page, GBM+R (AUROC 0.970), uses REVEL scores; while REVEL’s commercial licence is unconfirmed it is not offered on any paid plan. Paid plans run the no-REVEL ensemble (AlphaMissense + gene prior, AUROC 0.958). Research use only; not for clinical use.</p>
+  <!-- HERO -->
+  <header class="hero">
+    <p class="kicker">Variant interpretation system</p>
+    <h1>Variant Evidence <span>Agent</span></h1>
+    <p class="subtitle">Calibrated VUS reclassification with an evidence-citing agent — every claim cited to a retrieved record, or the variant is declined.</p>
+
+    <div class="rule-box">
+      <p>An LLM / RAG agent with a hard rule: <strong>cite, or decline. Never invent.</strong> Every claim in a report is cited to a retrieved record — and one answer is explicitly allowed: <em>“insufficient evidence — remains VUS.”</em></p>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the live application</a>
+      <a class="btn ghost" href="#lookup">Look up a variant ›</a>
+    </div>
+
+    <div class="byline">
+      <span>Provome</span>
+      <span>·</span>
+      <span>Runs on CPU · Fully public data · Docker provided</span>
+    </div>
+
+    <div class="stats" aria-label="Key numbers">
+      <div class="stat"><b>1,103,657</b><span>Variants labelled in ClinVar frozen at Jan 2024 — the training set</span></div>
+      <div class="stat"><b>27,748</b><span>Variants uncertain at the freeze, reclassified after it — the test set</span></div>
+      <div class="stat"><b>0.970</b><span>AUROC — final model GBM+R (gradient boosting over AlphaMissense + REVEL + gene prior, isotonic; adopted 2026-10-26), measured on the 10,357 test variants the model scored, of 27,748 in the test set</span></div>
+      <div class="stat"><b>0.025</b><span>ECE of the final model on the scored subset of the post-freeze test set</span></div>
+    </div>
+  </header>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="sec-head"><h2>The problem this solves</h2></div>
+    <p class="lead">Variants of Uncertain Significance (VUS) are the daily bottleneck of clinical genomics.</p>
+    <p>Predictors disagree. Most published models are trained and tested on random ClinVar splits — which leaks variants that were reclassified using the same evidence the model is then credited for learning. And an AUROC of 0.99 tells a lab nothing about whether a “90% pathogenic” call is right 90% of the time.</p>
+    <p>The gap is not another AUROC point. The gap, as the project’s README states it, is three things at once:</p>
+    <ul>
+      <li><strong>Temporal validity</strong> — train on classifications frozen at a cutoff, test only on variants reclassified <em>after</em> it.</li>
+      <li><strong>Calibration</strong> — a probability that means what it says, reported per gene family (ECE / Brier), including where calibration fails.</li>
+      <li><strong>Evidence provenance</strong> — every claim in a report cited to a retrieved record, with an explicit allowed answer: <em>“insufficient evidence — remains VUS.”</em></li>
+    </ul>
+  </section>
+
+  <!-- DATA -->
+  <section id="data">
+    <div class="sec-head"><h2>Data — a temporal split, built from dated ClinVar releases</h2></div>
+    <p>All data is open and pinned by date, because the temporal split depends on it. The cutoff snapshot held 2,366,650 GRCh38 rows; the current snapshot holds 4,578,190. The split report (<code>data/processed_v2/SPLIT_REPORT.md</code>) records exactly what fell on each side of the freeze:</p>
+    <ul>
+      <li><strong>Train — 1,103,657 variants</strong> labelled at the Jan 2024 cutoff and frozen: 240,752 pathogenic, 862,905 benign.</li>
+      <li><strong>Test — 27,748 variants</strong> that were uncertain at the cutoff and have since been reclassified: 8,856 pathogenic, 18,892 benign. No test label existed at train time.</li>
+      <li><strong>Near-duplicate guard:</strong> test rows sharing gene + name with train are removed — the guard removed 0 rows.</li>
+    </ul>
+    <div class="items">
+      <div class="item">
+        <h3>Why random splits leak (from <code>docs/leakage-audit.md</code>)</h3>
+        <p>A variant reclassified in 2024 was often reclassified <em>using</em> the same predictor scores and submissions that appear as features. Random splits put that variant — or its near-duplicates — in both train and test: the model is graded on evidence it has already seen. The audit was written before any model code: pin a dated release, train on classifications frozen at the cutoff, test only on variants whose classification changed after it, and join features as of the cutoff where the source allows dating — and say so per feature where it does not.</p>
+      </div>
+      <div class="item">
+        <h3>Predictor coverage (from <code>FEATURE_REPORT.md</code>)</h3>
+        <p>AlphaMissense is precomputed and missense-only, so coverage is partial by construction: it scores <strong>37.4%</strong> of the test set (30.0% of benign, 53.2% of pathogenic) and 12.6% of train. Every model result below is on the scored subsets — 138,972 train rows and 10,373 test rows carry an AlphaMissense score. The scores are linked from the source, not redistributed: the downloaded file’s own header reads CC BY-NC-SA 4.0 while other sources say CC BY 4.0, and the project keeps the ambiguity stated rather than resolved in its own favour (see <code>docs/licence-notes.md</code>).</p>
+      </div>
+      <div class="item">
+        <h3>gnomAD — population context, with a documented caveat</h3>
+        <p>The gnomAD file downloaded for allele context turned out to be locus-level allele <em>number</em> only — no allele count, no allele frequency for a specific variant allele (<code>docs/gnomad-note.md</code>). The project does not use it as an AF feature and says so, rather than relabelling coverage as frequency. True AF joins later via per-chromosome sites VCFs or the API; the models below stand without AF until then.</p>
+      </div>
+    </div>
+  </section>
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- TEMPORAL SPLIT, DRAWN (provome-build:temporal) -->
+  <section id="temporal">
+    <div class="sec-head"><h2>The temporal split, drawn</h2></div>
+    <p>The split the whole evaluation rests on, as one picture. Classifications are frozen at the Jan 2024 cutoff; the test set is only what changed afterwards — variants whose labels did not exist when the model was trained:</p>
+    <div class="chart-box"><svg viewBox="0 0 920 470" width="100%" role="img"><rect x="110" y="6" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="6" width="8" height="86" rx="4" fill="#424245"/><text x="146" y="36" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">CLINVAR CUTOFF SNAPSHOT</text><text x="146" y="72" font-size="30" font-weight="700" fill="#1d1d1f">2,366,650</text><text x="420" y="68" font-size="13.5" fill="#424245">GRCh38 rows at the freeze · the current snapshot holds 4,578,190</text><path d="M460 94 l0 22 M448 108 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="126" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="126" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="156" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TRAIN — LABELLED AT THE CUTOFF, FROZEN</text><text x="146" y="192" font-size="30" font-weight="700" fill="#1d1d1f">1,103,657</text><text x="420" y="188" font-size="13.5" fill="#424245">240,752 pathogenic · 862,905 benign</text><path d="M460 214 l0 22 M448 228 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="246" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="246" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="276" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TEST — UNCERTAIN AT THE CUTOFF, RECLASSIFIED AFTER IT</text><text x="146" y="312" font-size="30" font-weight="700" fill="#1d1d1f">27,748</text><text x="420" y="308" font-size="13.5" fill="#424245">8,856 pathogenic · 18,892 benign · no test label existed at train time</text><path d="M460 334 l0 22 M448 348 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="366" width="338" height="86" rx="14" fill="#e9f6ee" stroke="#0b7a37"/><text x="134" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#095c2a">SUMMARISED — CITED EVIDENCE</text><text x="134" y="432" font-size="30" font-weight="700" fill="#1d1d1f">10,357</text><text x="300" y="428" font-size="13.5" fill="#424245">37.3% of the test set</text><rect x="472" y="366" width="338" height="86" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/><text x="496" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#424245">DECLINED — INSUFFICIENT EVIDENCE</text><text x="496" y="432" font-size="30" font-weight="700" fill="#1d1d1f">17,391</text><text x="662" y="428" font-size="13.5" fill="#424245">62.7% — remains VUS</text></svg></div>
+    <p class="chart-cap">Source: <code>data/processed_v2/SPLIT_REPORT.md</code> and <code>docs/validation-dossier.md</code> §2, §7. Of the 27,748 post-freeze reclassifications, the agent summarises 10,357 (37.3%) with cited evidence and declines 17,391 (62.7%). Coverage is the binding limit: the predictors are missense-only, so most of the declined variants are non-missense variants with no predictor score at all. A decline is a designed output, not an error.</p>
+  </section>
+  <!-- METHOD -->
+  <section id="method">
+    <div class="sec-head"><h2>Method</h2></div>
+    <div class="items">
+      <div class="item">
+        <h3>Features: predictor scores and a gene prior</h3>
+        <p>Two feature families feed the models. <strong>AlphaMissense</strong> provides a precomputed pathogenicity score per missense variant (weights are not released, so there is no scoring of novel variants beyond the precomputed predictions). The <strong>gene prior</strong> is computed from the frozen train labels only — smoothed, m = 10 — and genes unseen in train fall back to the global train rate, 0.379. <strong>REVEL</strong> joined later as a second predictor: v1.3 from its public Zenodo record, MD5 verified against the record, taking the maximum across transcripts per the dbNSFP convention, stated openly in the report.</p>
+      </div>
+      <div class="item">
+        <h3>Ensemble</h3>
+        <p>The models began as a logistic ensemble over the AlphaMissense score and the gene prior. Three names recur in the reports and on this page: <strong>Model 2</strong> is that logistic ensemble with isotonic calibration — the earlier logistic model, and the one the live app served until 2026-10-26; <strong>M2+R</strong> is the same logistic model with REVEL added as a third feature; <strong>GBM+R</strong> is gradient boosting over the same three features. On 2026-10-26, Model Report 6 re-ran every candidate head-to-head on the same frozen test and adopted GBM+R as the final model. Probabilities from a raw model are not trusted as probabilities until they survive calibration; discrimination (AUROC) and calibration (ECE, Brier) are reported as separate claims for every model variant, including the ones that got worse.</p>
+      </div>
+      <div class="item">
+        <h3>Calibration</h3>
+        <p>Two calibration maps are compared throughout: <strong>Platt</strong> scaling and <strong>isotonic</strong> regression, each fitted on train data only — never on the test set. Calibration quality is reported overall and per gene family (genes with n ≥ 50 scored test variants), because an aggregate number can hide badly miscalibrated subgroups.</p>
+      </div>
+      <div class="item">
+        <h3>A from-scratch MLP, tried and reported</h3>
+        <p>Model Report 3 documents a hand-built alternative: a 2-16-16-1 tanh MLP in raw NumPy (seed 13, 300 epochs, loss 0.703 → 0.266), with the gene prior gated by exp(−|am − 0.5| × 4) so the prior only speaks where AlphaMissense is uncertain. Permutation importance on the test set: AlphaMissense score 0.360, gated prior 0.043. Its results are in the table below; the report’s own reading is that more model is not more truth.</p>
+      </div>
+      <div class="item">
+        <h3>A method trap, documented in Model Report 4</h3>
+        <p>Building the gene prior from <em>all</em> frozen-train rows instead of only the AlphaMissense-scored rows silently drops AUROC to 0.933–0.935 (Brier 0.101). The prior has to describe the scored population the model actually serves, not the whole database. The trap is written into the report so it stays visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results">
+    <div class="sec-head"><h2>Results</h2></div>
+    <p>All rows are on the same temporal test set — variants reclassified after the Jan 2024 freeze. Lower ECE and Brier are better; higher AUROC is better. This is the README’s results table, from the model reports in <code>data/processed_v2/</code>:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>n (test)</th><th>AUROC</th><th>ECE ↓</th><th>Brier ↓</th></tr></thead>
+        <tbody>
+          <tr><td>AlphaMissense alone</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.921</td><td data-label="ECE">0.040</td><td data-label="Brier">0.113</td></tr>
+          <tr><td>AlphaMissense + Platt (fit on 2024)</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.921</td><td data-label="ECE">0.157</td><td data-label="Brier">0.141</td></tr>
+          <tr><td>Ensemble (AM + gene prior) raw</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.959</td><td data-label="ECE">0.251</td><td data-label="Brier">0.176</td></tr>
+          <tr><td>Ensemble + isotonic (fit on train holdout) — Model 2, the earlier logistic model</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.958</td><td data-label="ECE">0.017</td><td data-label="Brier">0.078</td></tr>
+          <tr><td>Ensemble + REVEL + isotonic (M2+R, Model Report 4)</td><td data-label="n (test)">10,357</td><td data-label="AUROC">0.968</td><td data-label="ECE">0.023</td><td data-label="Brier">0.066</td></tr>
+          <tr class="final"><td>GBM+R — gradient boosting + REVEL + isotonic (Model Report 6) <span class="badge">Final</span></td><td data-label="n (test)">10,357</td><td data-label="AUROC">0.970</td><td data-label="ECE">0.025</td><td data-label="Brier">0.062</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Read the middle rows carefully: adding the gene prior lifted AUROC to 0.959 but the raw ensemble’s calibration worsened to ECE 0.251. <strong>Discrimination and calibration are different claims</strong> — the table reports both, for every variant of the model, including the ones that got worse. The final row changed on 2026-10-26: Model Report 6’s head-to-head adopted GBM+R for the best AUROC (0.970) and Brier (0.062) of the field — at a calibration cost: its ECE of 0.025 is worse than the earlier logistic model’s 0.017, which stays the best-calibrated row in this table. That comparison is kept in full on the evaluations page.</p>
+
+    <h3 style="margin-top:28px">Further variants from the model reports</h3>
+    <p>Model Reports 2–4 score additional variants under the same protocol. None replaces the headline table; all are published:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model variant</th><th>n (test)</th><th>AUROC</th><th>ECE ↓</th><th>Brier ↓</th></tr></thead>
+        <tbody>
+          <tr><td>Ensemble + Platt (fit on train holdout)</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.959</td><td data-label="ECE">0.276</td><td data-label="Brier">0.187</td></tr>
+          <tr><td>REVEL + gene prior (n = 11,023 scored)</td><td data-label="n (test)">11,023</td><td data-label="AUROC">0.952</td><td data-label="ECE">0.019</td><td data-label="Brier">0.081</td></tr>
+          <tr><td>From-scratch MLP, raw</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.947</td><td data-label="ECE">0.048</td><td data-label="Brier">0.097</td></tr>
+          <tr><td>From-scratch MLP + isotonic</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.947</td><td data-label="ECE">0.013</td><td data-label="Brier">0.090</td></tr>
+          <tr><td>From-scratch MLP + Platt</td><td data-label="n (test)">10,373</td><td data-label="AUROC">0.947</td><td data-label="ECE">0.059</td><td data-label="Brier">0.102</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">The REVEL ablation (Model Report 4): on the test set REVEL covers 39.7% of variants, AlphaMissense 37.4%, either 39.8% — both predictors are missense-only, so REVEL barely widens coverage (+0.1 pt combined). Its value came from signal, not reach: AUROC 0.958 → 0.968 and Brier 0.078 → 0.066 at essentially unchanged calibration. The MLP calibrates about as well after isotonic (ECE 0.013) but ranks worse (AUROC 0.947) and scores worse overall (Brier 0.090).</p>
+
+    <h3 style="margin-top:28px">Calibration by gene — final model</h3>
+    <p>Isotonic-calibrated ECE per gene for the final model (GBM+R — gradient boosting + REVEL + isotonic), genes with n ≥ 50 scored test variants, from Model Report 6. Fourteen of the fifteen largest genes sit between 0.005 and 0.154; USH2A, at 0.204, does not — and stays in the table. Against M2+R, USH2A improved from 0.290 while MUTYH degraded 0.083 → 0.154 and NF1 moved 0.117 → 0.130:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gene</th><th>n (test)</th><th>ECE ↓</th></tr></thead>
+        <tbody>
+          <tr><td>BRCA2</td><td data-label="n (test)">158</td><td data-label="ECE">0.058</td></tr>
+          <tr><td>BRCA1</td><td data-label="n (test)">138</td><td data-label="ECE">0.081</td></tr>
+          <tr><td>ADGRV1</td><td data-label="n (test)">130</td><td data-label="ECE">0.005</td></tr>
+          <tr><td>DNAH11</td><td data-label="n (test)">118</td><td data-label="ECE">0.031</td></tr>
+          <tr><td>DMD</td><td data-label="n (test)">97</td><td data-label="ECE">0.053</td></tr>
+          <tr><td>KMT2D</td><td data-label="n (test)">94</td><td data-label="ECE">0.034</td></tr>
+          <tr><td>RAI1</td><td data-label="n (test)">94</td><td data-label="ECE">0.011</td></tr>
+          <tr><td>ABCA4</td><td data-label="n (test)">86</td><td data-label="ECE">0.019</td></tr>
+          <tr><td>MUTYH</td><td data-label="n (test)">86</td><td data-label="ECE">0.154</td></tr>
+          <tr><td>SCN1A</td><td data-label="n (test)">83</td><td data-label="ECE">0.074</td></tr>
+          <tr><td>NF1</td><td data-label="n (test)">81</td><td data-label="ECE">0.130</td></tr>
+          <tr><td>LDLR</td><td data-label="n (test)">74</td><td data-label="ECE">0.033</td></tr>
+          <tr><td>USH2A</td><td data-label="n (test)">74</td><td data-label="ECE">0.204</td></tr>
+          <tr><td>GCK</td><td data-label="n (test)">71</td><td data-label="ECE">0.035</td></tr>
+          <tr><td>FBN1</td><td data-label="n (test)">68</td><td data-label="ECE">0.037</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">For scale: under AlphaMissense alone with Platt calibration, per-gene ECE across these same genes ran 0.203–0.428 (Model Report 1). Under the isotonic-calibrated ensemble before REVEL, most genes sat at 0.020–0.128, with NF1 (0.231) and USH2A (0.278) the named failures (Model Report 2).</p>
+  </section>
+
+  <!-- CALIBRATION -->
+  <section id="calibration">
+    <div class="sec-head"><h2>Calibration under the temporal test</h2></div>
+    <p>Model Report 1 states the principle the whole project runs on: the point of calibration is that ECE and Brier improve and the number means what it says — and if they don’t improve, that is reported too. On the temporal test, the first calibration attempt did not improve. Platt scaling fitted on the 2024 training window was applied to variants reclassified after the freeze, and the probabilities got worse:</p>
+
+    <div class="ece-track">
+      <div class="ece-card">
+        <label>Raw · AlphaMissense alone</label>
+        <b>ECE 0.040</b>
+        <small>Uncalibrated, on the post-freeze test set. Brier 0.113.</small>
+      </div>
+      <div class="ece-card bad">
+        <label>After Platt (fit on 2024)</label>
+        <b style="color:var(--red)">ECE 0.157</b>
+        <small>Worse, not better — Brier 0.141. AUROC is unchanged at 0.921, because Platt is a monotonic transform: ranking survives while the probabilities stop meaning what they say. Per-gene ECE ran 0.203–0.428.</small>
+      </div>
+      <div class="ece-card good">
+        <label>Ensemble + isotonic (train holdout)</label>
+        <b style="color:var(--accent)">ECE 0.017</b>
+        <small>Isotonic recalibration fitted on a training holdout, judged against the same untouched test set. Brier 0.078. The final model — GBM+R, gradient boosting with REVEL added, isotonic-calibrated — reports ECE 0.025 and Brier 0.062.</small>
+      </div>
+    </div>
+
+    <p>The failure only appears because the test set is temporal. A random split grades the model partly on evidence it has already seen, and a calibration map that does not transfer forward in time can still look fine. The split design — freeze, then test only on what was reclassified afterwards — is what makes the failure, and then the improvement, visible at all.</p>
+    <p>The reports also record the project catching its own error: the first committed version of Model Report 3 printed ECE values computed with an argument-order bug in the ECE call (labels passed where probabilities belong). A reproduction audit of Model Report 2 caught it; the affected values were recomputed, AUROC and Brier were unaffected, and the correction note is kept in the report.</p>
+  </section>
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+  <!-- CALIBRATION, DRAWN (provome-build:calibration-drawn) -->
+  <section id="calibration-drawn">
+    <div class="sec-head"><h2>Calibration, drawn from the prediction files</h2></div>
+    <p>The calibration story above, as charts — computed from the stored per-variant predictions (<code>data/processed_v2/test_predictions*.csv</code> and, for the adopted final model, <code>headtohead_20261026_predictions.csv</code>), binned exactly as the project’s ECE is binned. Two reliability series are drawn from the files: the Platt failure and the final model. The raw ensemble’s per-variant predictions were never stored, so its ECE appears as a figure, not a curve — the same note the model analysis section keeps.</p>
+
+    <h3 style="margin-top:26px">Reliability — predicted against observed</h3>
+    <div class="chart-box"><svg viewBox="0 0 920 470" width="100%" role="img"><line x1="80" y1="400" x2="880" y2="400" stroke="#d2d2d7"/><line x1="80" y1="400" x2="80" y2="40" stroke="#d2d2d7"/><line x1="80" y1="400" x2="880" y2="40" stroke="#86868b" stroke-dasharray="5 5"/><text x="856" y="76" font-size="12" fill="#6e6e73">perfect calibration</text><text x="80" y="422" text-anchor="middle" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0</text><text x="68" y="404" text-anchor="end" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0</text><text x="280" y="422" text-anchor="middle" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.25</text><text x="68" y="314" text-anchor="end" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.25</text><text x="480" y="422" text-anchor="middle" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.5</text><text x="68" y="224" text-anchor="end" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.5</text><text x="680" y="422" text-anchor="middle" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.75</text><text x="68" y="134" text-anchor="end" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">0.75</text><text x="880" y="422" text-anchor="middle" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">1</text><text x="68" y="44" text-anchor="end" font-size="12" font-family="'IBM Plex Mono',monospace" fill="#6e6e73">1</text><path d="M278,374 L355,275 L440,211 L520,167 L610,100 L651,62" fill="none" stroke="#b91c1c" stroke-width="2.5"/><circle cx="278" cy="374" r="6" fill="#b91c1c"><title>predicted 0.248 · observed 0.071 · n=4,359</title></circle><text x="278" y="361" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=4,359</text><circle cx="355" cy="275" r="6" fill="#b91c1c"><title>predicted 0.344 · observed 0.348 · n=1,033</title></circle><text x="355" y="262" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=1,033</text><circle cx="440" cy="211" r="6" fill="#b91c1c"><title>predicted 0.450 · observed 0.525 · n=652</title></circle><text x="440" y="198" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=652</text><circle cx="520" cy="167" r="6" fill="#b91c1c"><title>predicted 0.550 · observed 0.648 · n=704</title></circle><text x="520" y="154" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=704</text><circle cx="610" cy="100" r="6" fill="#b91c1c"><title>predicted 0.662 · observed 0.832 · n=1,524</title></circle><text x="610" y="87" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=1,524</text><circle cx="651" cy="62" r="6" fill="#b91c1c"><title>predicted 0.713 · observed 0.940 · n=2,101</title></circle><text x="651" y="49" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#b91c1c">n=2,101</text><circle cx="104" cy="47" r="6" fill="#b91c1c"/><text x="118" y="51" font-size="13" fill="#1d1d1f">AlphaMissense + Platt (fit on 2024) — ECE 0.157</text><path d="M97,394 L198,362 L451,265 L726,128 L867,53" fill="none" stroke="#0b7a37" stroke-width="2.5"/><circle cx="97" cy="394" r="6" fill="#0b7a37"><title>predicted 0.021 · observed 0.016 · n=3,622</title></circle><text x="97" y="381" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#0b7a37">n=3,622</text><circle cx="198" cy="362" r="6" fill="#0b7a37"><title>predicted 0.147 · observed 0.105 · n=1,448</title></circle><text x="198" y="349" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#0b7a37">n=1,448</text><circle cx="451" cy="265" r="6" fill="#0b7a37"><title>predicted 0.464 · observed 0.374 · n=757</title></circle><text x="451" y="252" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#0b7a37">n=757</text><circle cx="726" cy="128" r="6" fill="#0b7a37"><title>predicted 0.808 · observed 0.757 · n=768</title></circle><text x="726" y="115" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#0b7a37">n=768</text><circle cx="867" cy="53" r="6" fill="#0b7a37"><title>predicted 0.983 · observed 0.964 · n=3,762</title></circle><text x="867" y="40" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono',monospace" fill="#0b7a37">n=3,762</text><circle cx="104" cy="86" r="6" fill="#0b7a37"/><text x="118" y="90" font-size="13" fill="#1d1d1f">Final model, isotonic — ECE 0.025</text><text x="80" y="462" font-size="12.5" fill="#6e6e73">Mean predicted probability (x) against observed fraction pathogenic (y), 10 equal-width bins · point labels are the variants in each bin</text></svg></div>
+    <p class="chart-cap">AlphaMissense + Platt (fit on 2024) sits far off the diagonal — ECE 0.157, worse than the uncalibrated score’s 0.040. The final model (GBM+R — gradient boosting + REVEL + isotonic, adopted 2026-10-26) stays on it — ECE 0.025, AUROC 0.970, Brier 0.062, recomputed from <code>headtohead_20261026_predictions.csv</code> (prob_C) and matching Model Report 6.</p>
+
+    <h3 style="margin-top:26px">Calibration error across the ablation</h3>
+    <div class="chart-box"><svg viewBox="0 0 920 238" width="100%" role="img"><text x="0" y="29.0" font-size="13.5" fill="#1d1d1f">AlphaMissense alone</text><rect x="340" y="10" width="65" height="26" rx="5" fill="#424245"/><text x="415" y="29.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.040 · AUROC 0.921 · Brier 0.113</text><text x="0" y="67.0" font-size="13.5" fill="#1d1d1f">AlphaMissense + Platt (fit on 2024)</text><rect x="340" y="48" width="256" height="26" rx="5" fill="#424245"/><text x="606" y="67.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.157 · AUROC 0.921 · Brier 0.141</text><text x="0" y="105.0" font-size="13.5" fill="#1d1d1f">Ensemble (AM + gene prior) raw</text><rect x="340" y="86" width="410" height="26" rx="5" fill="#b91c1c"/><text x="760" y="105.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.251 · AUROC 0.959 · Brier 0.176</text><text x="0" y="143.0" font-size="13.5" fill="#1d1d1f">Ensemble + isotonic (fit on train holdout)</text><rect x="340" y="124" width="28" height="26" rx="5" fill="#424245"/><text x="378" y="143.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.017 · AUROC 0.958 · Brier 0.078</text><text x="0" y="181.0" font-size="13.5" fill="#1d1d1f">Ensemble + REVEL + isotonic (Model Report 4)</text><rect x="340" y="162" width="38" height="26" rx="5" fill="#424245"/><text x="388" y="181.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.023 · AUROC 0.968 · Brier 0.066</text><text x="0" y="219.0" font-size="13.5" font-weight="700" fill="#1d1d1f">GBM+R + REVEL + isotonic (Model Report 6 — final, adopted)</text><rect x="340" y="200" width="41" height="26" rx="5" fill="#0b7a37"/><text x="391" y="219.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.025 · AUROC 0.970 · Brier 0.062</text></svg></div>
+    <p class="chart-cap">Expected calibration error for the six rows of the results table (source: <code>docs/validation-dossier.md</code> §3 and its §7 addendum). Adding the gene prior made the raw ensemble the worst-calibrated model on the page — ECE 0.251. Isotonic calibration fitted on the train holdout brought the ensemble to 0.017; the final model, GBM+R, reports 0.025.</p>
+
+    <h3 style="margin-top:26px">Calibration by gene — worst first</h3>
+    <p>The final model’s per-gene ECE, the 24 genes with n ≥ 50 scored test variants, ordered worst first — the ordering the tables do not use:</p>
+    <div class="chart-box"><svg viewBox="0 0 920 778" width="100%" role="img"><text x="0" y="26.0" font-size="13.5" font-weight="700" fill="#1d1d1f">USH2A</text><rect x="110" y="10" width="459" height="20" rx="5" fill="#b91c1c"/><text x="579" y="26.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.204 · n = 74</text><text x="0" y="58.0" font-size="13.5" fill="#1d1d1f">MUTYH</text><rect x="110" y="42" width="346" height="20" rx="5" fill="#0b7a37"/><text x="466" y="58.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.154 · n = 86</text><text x="0" y="90.0" font-size="13.5" fill="#1d1d1f">MECP2</text><rect x="110" y="74" width="322" height="20" rx="5" fill="#0b7a37"/><text x="442" y="90.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.143 · n = 61</text><text x="0" y="122.0" font-size="13.5" fill="#1d1d1f">TSC2</text><rect x="110" y="106" width="313" height="20" rx="5" fill="#0b7a37"/><text x="433" y="122.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.139 · n = 65</text><text x="0" y="154.0" font-size="13.5" fill="#1d1d1f">MTOR</text><rect x="110" y="138" width="302" height="20" rx="5" fill="#0b7a37"/><text x="422" y="154.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.134 · n = 62</text><text x="0" y="186.0" font-size="13.5" fill="#1d1d1f">NF1</text><rect x="110" y="170" width="292" height="20" rx="5" fill="#0b7a37"/><text x="412" y="186.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.130 · n = 81</text><text x="0" y="218.0" font-size="13.5" fill="#1d1d1f">MSH2</text><rect x="110" y="202" width="193" height="20" rx="5" fill="#0b7a37"/><text x="314" y="218.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.086 · n = 52</text><text x="0" y="250.0" font-size="13.5" fill="#1d1d1f">BRCA1</text><rect x="110" y="234" width="182" height="20" rx="5" fill="#0b7a37"/><text x="302" y="250.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.081 · n = 138</text><text x="0" y="282.0" font-size="13.5" fill="#1d1d1f">TP53</text><rect x="110" y="266" width="173" height="20" rx="5" fill="#0b7a37"/><text x="293" y="282.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.077 · n = 68</text><text x="0" y="314.0" font-size="13.5" fill="#1d1d1f">DYSF</text><rect x="110" y="298" width="169" height="20" rx="5" fill="#0b7a37"/><text x="289" y="314.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.075 · n = 53</text><text x="0" y="346.0" font-size="13.5" fill="#1d1d1f">SCN1A</text><rect x="110" y="330" width="166" height="20" rx="5" fill="#0b7a37"/><text x="286" y="346.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.074 · n = 83</text><text x="0" y="378.0" font-size="13.5" fill="#1d1d1f">BRCA2</text><rect x="110" y="362" width="130" height="20" rx="5" fill="#0b7a37"/><text x="250" y="378.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.058 · n = 158</text><text x="0" y="410.0" font-size="13.5" fill="#1d1d1f">DMD</text><rect x="110" y="394" width="119" height="20" rx="5" fill="#0b7a37"/><text x="239" y="410.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.053 · n = 97</text><text x="0" y="442.0" font-size="13.5" fill="#1d1d1f">ATM</text><rect x="110" y="426" width="94" height="20" rx="5" fill="#0b7a37"/><text x="214" y="442.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.042 · n = 55</text><text x="0" y="474.0" font-size="13.5" fill="#1d1d1f">NOTCH1</text><rect x="110" y="458" width="92" height="20" rx="5" fill="#0b7a37"/><text x="212" y="474.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.041 · n = 50</text><text x="0" y="506.0" font-size="13.5" fill="#1d1d1f">FBN1</text><rect x="110" y="490" width="83" height="20" rx="5" fill="#0b7a37"/><text x="203" y="506.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.037 · n = 68</text><text x="0" y="538.0" font-size="13.5" fill="#1d1d1f">GCK</text><rect x="110" y="522" width="79" height="20" rx="5" fill="#0b7a37"/><text x="199" y="538.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.035 · n = 71</text><text x="0" y="570.0" font-size="13.5" fill="#1d1d1f">KMT2D</text><rect x="110" y="554" width="76" height="20" rx="5" fill="#0b7a37"/><text x="196" y="570.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.034 · n = 94</text><text x="0" y="602.0" font-size="13.5" fill="#1d1d1f">LDLR</text><rect x="110" y="586" width="74" height="20" rx="5" fill="#0b7a37"/><text x="194" y="602.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.033 · n = 74</text><text x="0" y="634.0" font-size="13.5" fill="#1d1d1f">DNAH11</text><rect x="110" y="618" width="70" height="20" rx="5" fill="#0b7a37"/><text x="190" y="634.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.031 · n = 118</text><text x="0" y="666.0" font-size="13.5" fill="#1d1d1f">ABCA4</text><rect x="110" y="650" width="43" height="20" rx="5" fill="#0b7a37"/><text x="163" y="666.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.019 · n = 86</text><text x="0" y="698.0" font-size="13.5" fill="#1d1d1f">RAI1</text><rect x="110" y="682" width="25" height="20" rx="5" fill="#0b7a37"/><text x="145" y="698.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.011 · n = 94</text><text x="0" y="730.0" font-size="13.5" fill="#1d1d1f">SON</text><rect x="110" y="714" width="20" height="20" rx="5" fill="#0b7a37"/><text x="140" y="730.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.009 · n = 51</text><text x="0" y="762.0" font-size="13.5" fill="#1d1d1f">ADGRV1</text><rect x="110" y="746" width="11" height="20" rx="5" fill="#0b7a37"/><text x="131" y="762.0" font-size="13.5" font-weight="600" font-family="'IBM Plex Mono',monospace" fill="#1d1d1f">ECE 0.005 · n = 130</text></svg></div>
+    <p class="chart-cap">Source: <code>docs/validation-dossier.md</code> §7 addendum (Model Report 6) — every value recomputed from <code>headtohead_20261026_predictions.csv</code> (prob_C) and matching. 23 of the 24 genes sit between 0.005 and 0.154; USH2A, at 0.204, is a calibration failure by the project’s own standard and is drawn in red, on the same axis as every other gene.</p>
+  </section>
+  <!-- MODEL ANALYSIS -->
+  <section id="analysis">
+    <div class="sec-head"><h2>Model analysis</h2></div>
+    <p>The tables above are the headline record. This section draws the same record as charts — every curve computed from the per-variant prediction files the model reports published (<code>data/processed_v2/test_predictions*.csv</code>), never re-fitted for display. The chart data ships beside this page as <code>model_analysis_data.json</code>; how each figure is derived, and from which file and column, is documented in the repo (<code>docs/model-analysis.md</code>).</p>
+    <p>Model Report 5 adds two more model families under the identical protocol — same features (AlphaMissense, gene prior, REVEL), same seed-11 train split, isotonic fitted on the train holdout only: <strong>gradient boosting</strong> and <strong>random forest</strong> (scikit-learn). Both land at AUROC 0.970 against the logistic M2+R model’s 0.968, with Brier 0.062–0.063 against 0.066 and ECE 0.024–0.025 against 0.023. Model Report 6 (2026-10-26) then re-ran every candidate head-to-head on the same frozen test and adopted the gradient-boosting model (GBM+R) as the final model — the headline above; RF+R stays in the charts as the close second it was.</p>
+
+    <div class="chart-controls">
+      <label for="ma-model">Model variant</label>
+      <select id="ma-model" aria-label="Choose a model variant for the reliability diagram and ROC curve"></select>
+    </div>
+    <p class="chart-cap" id="ma-model-cap">Loading chart data…</p>
+
+    <h3 style="margin-top:26px">Reliability diagram</h3>
+    <p>Mean predicted probability against the observed fraction of pathogenic labels, in 10 equal-width bins — the binning the project’s ECE uses. Points sit on the diagonal when a probability means what it says; each point is labelled with the number of test variants in its bin. Isotonic-calibrated models emit few distinct probabilities, so they show fewer, larger bins.</p>
+    <div class="chart-box"><canvas id="ma-rel" width="800" height="500" role="img" aria-label="Reliability diagram for the selected model variant"></canvas></div>
+    <p class="chart-cap" id="ma-rel-cap"></p>
+
+    <h3 style="margin-top:26px">ROC curve</h3>
+    <p>True-positive rate against false-positive rate, swept over the stored scores of the same model variant.</p>
+    <div class="chart-box"><canvas id="ma-roc" width="800" height="500" role="img" aria-label="ROC curve for the selected model variant"></canvas></div>
+    <p class="chart-cap" id="ma-roc-cap"></p>
+
+    <h3 style="margin-top:26px">Ablation — the full table as bars</h3>
+    <p>All seven ablation rows: the six from the results table above, plus the random-forest model from Model Report 5 as the seventh. Each row is labelled with its own n — 10,373 for the AlphaMissense-based models, 10,357 for the models that also require REVEL. All three metrics live on a 0–1 scale; lower ECE and Brier are better, higher AUROC is better.</p>
+    <div class="chart-legend">
+      <span><i class="swatch" id="ma-sw-auroc"></i>AUROC</span>
+      <span><i class="swatch" id="ma-sw-ece"></i>ECE ↓</span>
+      <span><i class="swatch" id="ma-sw-brier"></i>Brier ↓</span>
+    </div>
+    <div class="chart-box"><canvas id="ma-abl" width="800" height="900" role="img" aria-label="Grouped bars of AUROC, ECE and Brier for the seven ablation models"></canvas></div>
+    <p class="chart-cap">Sources: rows 1–5, Model Reports 1, 2 and 4; row 6, Model Report 5’s gradient boosting, adopted as the final model in Model Report 6; row 7, Model Report 5 (<code>data/processed_v2/MODEL_REPORT_5.md</code>). The raw ensemble row is charted from the published table — its per-variant predictions were never stored, so it has no curve above.</p>
+
+    <h3 style="margin-top:26px">Calibration by gene — final model</h3>
+    <p>Isotonic-calibrated ECE per gene for the final model (GBM+R), the fifteen genes of Model Report 4’s table with their GBM+R values (Model Report 6). USH2A, the worst gene at 0.204, is drawn in red and kept on the same axis as every other gene.</p>
+    <div class="chart-box"><canvas id="ma-gene" width="800" height="560" role="img" aria-label="Per-gene ECE bars for the final model"></canvas></div>
+    <p class="chart-cap">Source: <code>data/processed_v2/MODEL_REPORT_6.md</code> and <code>headtohead_20261026.json</code> — GBM+R isotonic-calibrated ECE by gene, test set, n ≥ 50. Model Report 5 reports the same fifteen genes for the two tree models.</p>
+  </section>
+
+  <!-- AGENT -->
+  <section id="agent">
+    <div class="sec-head"><h2>The evidence agent</h2></div>
+    <p>The agent sits on top of the calibrated model. Retrieval runs over frozen ClinVar records and predictor records; the agent drafts an ACMG-style summary in which <strong>every claim is cited to a retrieved record</strong> — the cite-or-decline rule is enforced in code (<code>src/vus_agent/agent.py</code>), not left to the model’s discretion. Where the retrieved evidence does not support a summary, the allowed output is a decline: <em>“insufficient evidence — remains VUS.”</em> An adversarial test in the repo (<code>tests/test_agent_refuses.py</code>) feeds the agent a fabricated citation and a missing record; it must decline both.</p>
+
+    <div class="coverage" aria-label="Coverage on the test set">
+      <div class="coverage-head"><span>Agent coverage on the 27,748-variant test set</span><span><b>10,357</b> reported · <b>17,391</b> declined</span></div>
+      <div class="bar" role="img" aria-label="37.3 percent reported, 62.7 percent declined"><i class="reported"></i><i class="declined"></i></div>
+      <div class="bar-legend">
+        <span><i class="dot" style="background:var(--accent)"></i><strong style="color:var(--ink)">37.3% reported</strong> — 10,357 variants summarised with cited evidence</span>
+        <span><i class="dot" style="background:var(--line-strong)"></i><strong style="color:var(--ink)">62.7% declined</strong> — 17,391 variants, most of them non-missense with no predictor score at all; extending coverage to splice and non-coding variants is next on the roadmap</span>
+      </div>
+    </div>
+    <p>The decline rate follows from coverage: the agent may summarise only variants with a retrieved predictor record, and 62.7% of the test set has none the final model can score. The reports file (<code>examples/agent_reports_real.md</code>, generated by <code>scripts/run_agent_real.py</code>) publishes real outputs from the test set — including the confident calls, the declines, and the misses. Two of them:</p>
+
+    <div class="report">
+      <div class="report-head"><span class="pill green"><i></i> Report — cited</span><span>CFTR · p.Gly458Val</span></div>
+      <pre>NM_000492.4(CFTR):c.1373G&gt;T (p.Gly458Val)
+Verdict: evidence summary (not a clinical classification)
+Calibrated P(pathogenic): <span class="hl-green">0.999</span>
+
+Evidence (every claim cited):
+  [AlphaMissense] score=0.961 class=likely_pathogenic &lt;AM:7:117548804:G&gt;T&gt;
+  [ClinVar (frozen 2024-01)] status then: Uncertain significance &lt;CLINVAR:allele22171&gt;
+  [Gene prior (frozen train)] gene=CFTR &lt;GENEPRIOR:CFTR:frozen2024&gt;
+
+<span class="dim">(Future truth, evaluation only: reclassified “Likely pathogenic”.)</span></pre>
+    </div>
+    <p class="caption">The prediction, the calibrated probability, and the three retrieved records it rests on — nothing else is claimed. Later labels are evaluation-only and are never agent evidence.</p>
+
+    <div class="report">
+      <div class="report-head"><span class="pill amber"><i></i> Report — declined</span><span>OAT · p.Gly65fs</span></div>
+      <pre>NM_000274.4(OAT):c.192_193del (p.Gly65fs)
+Verdict: <span class="hl-amber">insufficient evidence — remains VUS</span>
+
+Evidence (every claim cited):
+  [ClinVar (frozen 2024-01)] status then: Conflicting interpretations
+  of pathogenicity &lt;CLINVAR:allele15217&gt;</pre>
+    </div>
+    <p class="caption">A frameshift with no predictor score and one conflicting record gets silence, not a story.</p>
+
+    <p>The same file also publishes the agent’s misses. Under the earlier logistic model, three variants (HOGA1, PROC, GLB1) were scored at P = 0.493 whose later labels were pathogenic; under GBM+R two of them are resolved (HOGA1 0.808, GLB1 0.979), PROC remains under-confident at 0.464, and the benign-leaning RANBP2 summary remains a confident miss at 0.006 for a variant later reclassified pathogenic. They are kept in the reports alongside the correct calls.</p>
+  </section>
+
+  <!-- LOOKUP -->
+  <section id="lookup">
+    <div class="sec-head"><h2>Look up a variant</h2></div>
+    <p>These are the agent’s actual outputs on the post-freeze test set — all <strong>27,748</strong> of them, produced by <code>scripts/run_agent_real.py</code> from the frozen evidence: <strong>10,357</strong> cited evidence summaries and <strong>17,391</strong> declines. Search by gene symbol (for example <em>CFTR</em>) or by variant text (for example <em>c.1373G&gt;T</em>). If a variant is not in the test set, there is no stored report — the agent has never seen it, and nothing here is reconstructed.</p>
+    <div class="lookup-box">
+      <input id="vlookup-input" type="search" placeholder="Gene or variant — e.g. CFTR, USH2A, c.1373G&gt;T" aria-label="Search the agent's stored reports by gene or variant" autocomplete="off" />
+    </div>
+    <p class="lookup-status" id="vlookup-status">Type at least 2 characters to search the stored reports.</p>
+    <div id="vlookup-results"></div>
+  </section>
+
+  <!-- LIMITS -->
+  <section id="limits">
+    <div class="sec-head"><h2>Limits</h2></div>
+    <p>The README’s limits section is headed “say them out loud.” They are:</p>
+    <ul>
+      <li><strong>Temporal reclassification labels are themselves partly predictor-influenced.</strong> The temporal split removes the direct leak; it does not make labels pure. That circularity is discussed, not hidden.</li>
+      <li><strong>AlphaMissense scores cover missense only, precomputed only.</strong> Weights are not released, so there is no novel-variant scoring beyond the precomputed predictions — which is also why the agent declines the majority of the test set.</li>
+      <li><strong>A calibrated probability is not a clinical classification.</strong> ACMG classification remains a human, guideline-driven judgement.</li>
+      <li><strong>gnomAD allele frequency is not in the model.</strong> The downloaded allele-number file is locus-level AN only and cannot yield AF; the project ships without AF rather than relabelling coverage as frequency, with the VCF/API route documented as the deferred path.</li>
+      <li><strong>dbNSFP was deferred, and the scores are linked, not redistributed.</strong> Bulk dbNSFP download needs institutional-email registration; REVEL was taken from its public Zenodo record instead. AlphaMissense licence wording is ambiguous between sources, so the score file is linked to, never redistributed.</li>
+    </ul>
+  </section>
+
+  <!-- VALIDATION DOSSIER -->
+  <section id="dossier">
+    <div class="sec-head"><h2>Validation dossier</h2></div>
+    <p>The repo assembles its validation evidence into a single dossier (<code>docs/validation-dossier.md</code>), drawn entirely from the project’s own split, feature, and model reports. It covers the same ground a documentation package for a clinical-grade system carries — intended use, validation design, performance including the worst cases, failure modes, and the oversight design — in the project’s own terms:</p>
+    <div class="panel" style="margin-bottom:18px">
+      <span class="tag">Status — stated in the dossier’s header</span>
+      <p><strong>This is a research system, not a certified medical product. Clinical deployment would require formal validation and regulatory clearance.</strong> The intended use is evidence summarisation for variant interpretation research — a reviewer aid. Every report carries the verdict line “evidence summary (not a clinical classification)”.</p>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3>Validation design</h3>
+        <p>A temporal split from dated ClinVar releases: train on 1,103,657 classifications frozen at Jan 2024; test only on the 27,748 variants reclassified after the freeze, with a near-duplicate guard between the splits. The design exists because random splits leak — reclassifications made using predictor scores reappear as features on both sides. The dossier also keeps the caveat the split report states: the post-freeze labels are themselves partly predictor-influenced.</p>
+      </div>
+      <div class="item">
+        <h3>Performance, including the worst genes</h3>
+        <p>The final model (GBM+R, adopted 2026-10-26 in Model Report 6 and recorded in the dossier’s §7 addendum) reports AUROC 0.970, ECE 0.025 and Brier 0.062 on the 10,357 scored variants of the temporal test set, and the dossier carries the full ablation, including the rows that got worse (raw ensemble ECE 0.251; Platt on the training window, 0.157). Per-gene calibration is reported gene by gene: most large genes sit between ECE 0.005 and 0.154, and the worst, <strong>USH2A at 0.204</strong>, is named as a calibration failure rather than averaged away.</p>
+      </div>
+      <div class="item">
+        <h3>Failure modes, as published</h3>
+        <p>The dossier collects the misses the project itself published: a confidently benign-leaning summary at P = 0.002 under the earlier logistic model (0.006 under GBM+R) for a variant (RANBP2 c.1754C&gt;T) later reclassified pathogenic; three under-confident calls at P = 0.493 under that model (HOGA1, PROC, GLB1) on variants later classed pathogenic — resolved under GBM+R at 0.808 and 0.979, while PROC remains under-confident at 0.464; and the structural limits — predictor coverage of 37.4% of the test set, missense and precomputed scores only, no gnomAD allele frequency, and labels that are partly predictor-influenced.</p>
+      </div>
+      <div class="item">
+        <h3>Human oversight design</h3>
+        <p>The rules are enforced in code, not in a prompt: every claim must cite a retrieved record or the report is not emitted; below <code>MIN_EVIDENCE = 3</code> distinct evidence items the only output is “insufficient evidence — remains VUS”; an adversarial test feeds the agent a fabricated citation and a missing record and requires a decline both times. The calibrated probability is never presented as a classification — ACMG classification remains a human, guideline-driven judgement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUN -->
+  <section id="run">
+    <div class="sec-head"><h2>Running and reproducing</h2></div>
+    <p>The project runs on CPU with fully public data, and a Dockerfile is provided. The demo needs no downloads and runs in about ten seconds — it uses a small synthetic variant table to show the full loop: features → calibrated probability → cited evidence summary → and the refusal path when evidence is insufficient:</p>
+    <div class="cmd"><pre>PYTHONPATH=src python3 -m vus_agent.demo
+PYTHONPATH=src python3 tests/test_agent_refuses.py</pre></div>
+    <p>The full pipeline reproduction — the scripts behind every number on this page — runs from the downloaded ClinVar and AlphaMissense files:</p>
+    <div class="cmd"><pre>python3 scripts/build_temporal_split.py
+python3 scripts/join_alphamissense.py
+python3 scripts/train_ensemble.py        <span class="dim"># Model Report 2: AUROC 0.958, ECE 0.017</span>
+python3 scripts/join_revel.py            <span class="dim"># REVEL v1.3, public Zenodo record</span>
+python3 scripts/train_revel_ablation.py  <span class="dim"># Model Report 4: AUROC 0.968</span>
+python3 scripts/eval_headtohead_20261026.py  <span class="dim"># Model Report 6: GBM+R adopted, AUROC 0.970</span>
+PYTHONPATH=src python3 scripts/run_agent_real.py</pre></div>
+    <p>The Docker image (<code>python:3.12-slim</code>) installs the requirements, copies the source, and runs the demo as its command. Real run output — the demo, the agent on real variants, and a refusal — is collected in <code>examples/DEMO.md</code>.</p>
+  </section>
+
+  <!-- SCOPE -->
+  <section id="scope">
+    <div class="sec-head"><h2>Scope</h2></div>
+    <div class="panel">
+      <span class="tag">Scope</span>
+      <p>The README’s scope line, verbatim: <strong>“Not for clinical use. Research / portfolio project only.”</strong> The system is a public research project built entirely from public data, made to be inspected and rerun; its reports are evidence summaries, not clinical classifications.</p>
+    </div>
+  </section>
+
+<!-- provome-build:vus-demo:start -->
+
+  <section id="demo">
+    <div class="sec-head"><h2>Live demo</h2></div>
+    <p>The live application, embedded. The standalone application stays at <a href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">evidra-variant-evidence-agent.hf.space</a>.</p>
+    <div class="chart-box"><iframe src="https://evidra-variant-evidence-agent.hf.space" title="Variant Evidence Agent — live application" loading="lazy" style="width:100%;height:720px;border:0;background:#fff"></iframe></div>
+  </section>
+
+  <section id="howto">
+    <div class="sec-head"><h2>How to use</h2></div>
+    <div class="items">
+      <div class="item">
+        <h3>Single lookup</h3>
+        <p>Enter one variant and read its stored report: the calibrated probability from the final model and the evidence summary in which every claim is cited to a retrieved record — or an explicit decline, “insufficient evidence — remains VUS”, where the evidence is not there.</p>
+      </div>
+      <div class="item">
+        <h3>Live-evidence mode</h3>
+        <p>Run the agent against live retrieval for a variant: it gathers the records that bear on the variant and applies the same rule — cite, or decline. A minimum of 3 distinct evidence items is required before the agent says anything at all.</p>
+      </div>
+      <div class="item">
+        <h3>Batch pack</h3>
+        <p>Submit a set of variants and receive an evidence pack: one cited summary per variant that clears the evidence bar, with each remaining variant declined individually rather than summarised on thin evidence. On the temporal test set the agent summarises 10,357 of 27,748 variants and declines 17,391.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="sec-head"><h2>Methods library</h2></div>
+
+    <div class="items">
+      <div class="item">
+        <h3>Methods library</h3>
+        <p><a href="/provome/methods/evaluation/">Evaluation</a> — the ablation design and the scoring rules. <a href="/provome/methods/calibration/">Calibration</a> — isotonic calibration and per-gene reporting, worst first. <a href="/provome/methods/temporal-evaluation/">Temporal evaluation</a> — the freeze/test design behind the variant results.</p>
+      </div>
+    </div>
+
+  </section>
+
+<!-- provome-build:vus-demo:end -->
+<!-- provome-build:vus-archlink:start -->
+
+  <section id="architecture">
+    <div class="sec-head"><h2>Architecture</h2></div>
+    <p>How the system is built, from the code itself: retrieval from prediction-time records, the stored model probability, calibration fitted on train data only, the cite-or-decline gate, live-evidence mode, and the batch flow.</p>
+    <p><a href="/provome/vus-evidence-agent/architecture/">Variant Evidence Agent architecture ›</a></p>
+  </section>
+
+<!-- provome-build:vus-archlink:end -->
+<!-- provome-build:vus-proof:start -->
+
+  <section id="proof">
+    <div class="sec-head"><h2>Evaluations and API</h2></div>
+    <p>The full proof record for this product: <a href="/provome/vus-evidence-agent/evaluations/">Evaluations</a> — the temporal-split protocol, versioned results v1 to v6, per-gene calibration worst first, the before/after decline record, and every result file as a download. The public API is documented at <a href="/provome/vus-evidence-agent/api/">API documentation</a>.</p>
+  </section>
+
+<!-- provome-build:vus-proof:end -->
+  <footer>
+    <p class="name">Provome</p>
+    <p>Every number on this page is taken from the project’s README and its reports in <span class="mono">data/processed_v2/</span>, on the post-freeze temporal test set.</p>
+    <div class="links">
+      <a href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Variant Evidence Agent — live application</a>
+      <a href="/provome/web-agent/">web-agent — live application</a>
+    </div>
+    <p>Built by Umesh Linga · <a href="https://www.linkedin.com/in/umesh-linga-aa8321293" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/umeshlinga" target="_blank" rel="noopener">GitHub</a></p>
+    <p>Research Use Only.</p>
+  </footer>
+</main>
+<script>
+(function () {
+  var input = document.getElementById('vlookup-input'),
+      status = document.getElementById('vlookup-status'),
+      out = document.getElementById('vlookup-results'),
+      data = null, loading = false;
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function load() {
+    if (data || loading) return;
+    loading = true;
+    status.textContent = 'Loading the stored reports…';
+    fetch('reports.json').then(function (r) { return r.json(); }).then(function (j) {
+      data = j; loading = false; search();
+    }).catch(function () {
+      loading = false;
+      status.textContent = 'The stored reports could not be loaded.';
+    });
+  }
+  function renderReport(r) {
+    var cited = r.prob !== null && r.prob !== undefined;
+    var lines = [];
+    lines.push(esc(r.variant));
+    lines.push('Verdict: ' + (cited ? esc(r.verdict)
+      : '<span class="hl-amber">' + esc(r.verdict) + '</span>'));
+    if (cited) lines.push('Calibrated P(pathogenic): <span class="hl-green">' + String(r.prob) + '</span>');
+    lines.push('');
+    lines.push('Evidence (every claim cited):');
+    r.evidence.forEach(function (e) { lines.push('  ' + esc(e)); });
+    return '<div class="report"><div class="report-head"><span class="pill ' +
+      (cited ? 'green' : 'amber') + '"><i></i> ' +
+      (cited ? 'Report — cited' : 'Report — declined') + '</span><span>' +
+      esc(r.gene) + '</span></div><pre>' + lines.join('\n') + '</pre></div>';
+  }
+  function search() {
+    if (!data) return;
+    var raw = input.value.trim(), q = raw.toUpperCase();
+    if (q.length < 2) {
+      out.innerHTML = '';
+      status.textContent = 'Type at least 2 characters to search the stored reports.';
+      return;
+    }
+    var m = data.filter(function (r) {
+      return r.gene.toUpperCase() === q || r.variant.toUpperCase().indexOf(q) > -1;
+    });
+    if (!m.length) {
+      out.innerHTML = '';
+      status.textContent = 'No stored report matches “' + raw + '”. The agent reports only on its 27,748-variant test set.';
+      return;
+    }
+    status.textContent = m.length + ' matching report' + (m.length === 1 ? '' : 's') +
+      (m.length > 25 ? ' — showing the first 25.' : '');
+    out.innerHTML = m.slice(0, 25).map(renderReport).join('');
+  }
+  input.addEventListener('focus', load);
+  input.addEventListener('input', function () { load(); search(); });
+})();
+</script>
+<script>
+(function () {
+  var sel = document.getElementById('ma-model'),
+      capModel = document.getElementById('ma-model-cap'),
+      capRel = document.getElementById('ma-rel-cap'),
+      capRoc = document.getElementById('ma-roc-cap'),
+      DATA = null;
+
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function colours() {
+    return { accent: cssVar('--accent'), red: cssVar('--red'), amber: cssVar('--amber'),
+             ink: cssVar('--ink'), ink2: cssVar('--ink-2'), muted: cssVar('--muted'),
+             line: cssVar('--line-strong') };
+  }
+  var MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace',
+      SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+
+  function ctx2d(id) {
+    var c = document.getElementById(id);
+    return { c: c, x: c.getContext('2d'), W: c.width, H: c.height };
+  }
+  function axes(g, L, T, W, H, C) {
+    var x = g.x;
+    x.strokeStyle = C.line; x.fillStyle = C.muted; x.lineWidth = 1;
+    x.font = '11px ' + MONO; x.textAlign = 'center';
+    for (var i = 0; i <= 4; i++) {
+      var v = i / 4, px = L + v * W, py = T + H - v * H;
+      x.beginPath(); x.moveTo(px, T); x.lineTo(px, T + H); x.stroke();
+      x.beginPath(); x.moveTo(L, py); x.lineTo(L + W, py); x.stroke();
+      x.fillText(v.toFixed(2).replace('0.', '.'), px, T + H + 18);
+      x.save(); x.textAlign = 'right'; x.fillText(v.toFixed(2).replace('0.', '.'), L - 8, py + 4); x.restore();
+    }
+    x.strokeStyle = C.muted; x.strokeRect(L, T, W, H);
+  }
+  function diagonal(g, L, T, W, H, C) {
+    var x = g.x;
+    x.save(); x.strokeStyle = C.muted; x.setLineDash([5, 5]); x.lineWidth = 1;
+    x.beginPath(); x.moveTo(L, T + H); x.lineTo(L + W, T); x.stroke(); x.restore();
+  }
+
+  function drawReliability(m, C) {
+    var g = ctx2d('ma-rel'), x = g.x, L = 64, T = 20, W = g.W - L - 24, H = g.H - T - 48;
+    x.clearRect(0, 0, g.W, g.H);
+    axes(g, L, T, W, H, C); diagonal(g, L, T, W, H, C);
+    x.fillStyle = C.accent;
+    m.reliability.forEach(function (b) {
+      var px = L + b.mean_pred * W, py = T + H - b.obs_freq * H;
+      x.beginPath(); x.arc(px, py, 5.5, 0, Math.PI * 2); x.fill();
+      x.fillStyle = C.ink2; x.font = '11px ' + MONO; x.textAlign = 'left';
+      x.fillText('n=' + b.count.toLocaleString('en-US'), px + 10, py + 4);
+      x.fillStyle = C.accent;
+    });
+    x.fillStyle = C.muted; x.font = '12px ' + SANS; x.textAlign = 'center';
+    x.fillText('Mean predicted probability', L + W / 2, g.H - 6);
+    x.save(); x.translate(14, T + H / 2); x.rotate(-Math.PI / 2);
+    x.fillText('Observed frequency', 0, 0); x.restore();
+    capRel.textContent = m.name + ' — ECE ' + m.ece.toFixed(3) + ' · n = ' + m.n.toLocaleString('en-US') +
+      ' test variants · Source: ' + m.source;
+  }
+
+  function drawRoc(m, C) {
+    var g = ctx2d('ma-roc'), x = g.x, L = 64, T = 20, W = g.W - L - 24, H = g.H - T - 48;
+    x.clearRect(0, 0, g.W, g.H);
+    axes(g, L, T, W, H, C); diagonal(g, L, T, W, H, C);
+    x.strokeStyle = C.accent; x.lineWidth = 2; x.beginPath();
+    m.roc.forEach(function (pt, i) {
+      var px = L + pt[0] * W, py = T + H - pt[1] * H;
+      if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+    });
+    x.stroke();
+    x.fillStyle = C.muted; x.font = '12px ' + SANS; x.textAlign = 'center';
+    x.fillText('False-positive rate', L + W / 2, g.H - 6);
+    x.save(); x.translate(14, T + H / 2); x.rotate(-Math.PI / 2);
+    x.fillText('True-positive rate', 0, 0); x.restore();
+    capRoc.textContent = m.name + ' — AUROC ' + m.auroc.toFixed(3) + ' · n = ' + m.n.toLocaleString('en-US') +
+      ' test variants · Source: ' + m.source;
+  }
+
+  function drawAblation(C) {
+    var g = ctx2d('ma-abl'), x = g.x;
+    x.clearRect(0, 0, g.W, g.H);
+    var metrics = [ ['auroc', 'AUROC', C.accent], ['ece', 'ECE', C.amber], ['brier', 'Brier', C.ink2] ],
+        L = 118, R = 64, W = g.W - L - R, rowH = 118, top = 26;
+    x.font = '11px ' + MONO; x.fillStyle = C.muted; x.textAlign = 'center';
+    for (var i = 0; i <= 4; i++) {
+      var v = i / 4, px = L + v * W;
+      x.strokeStyle = C.line; x.beginPath(); x.moveTo(px, top); x.lineTo(px, top + DATA.ablation.length * rowH - 30); x.stroke();
+      x.fillText(v.toFixed(2).replace('0.', '.'), px, top + DATA.ablation.length * rowH - 12);
+    }
+    DATA.ablation.forEach(function (row, ri) {
+      var y0 = top + ri * rowH;
+      x.fillStyle = C.ink; x.font = '600 15px ' + SANS; x.textAlign = 'left';
+      x.fillText(row.model + '  (n = ' + row.n.toLocaleString('en-US') + ')', L, y0 + 14);
+      metrics.forEach(function (mt, mi) {
+        var by = y0 + 26 + mi * 27, val = row[mt[0]];
+        x.fillStyle = C.muted; x.font = '11px ' + MONO; x.textAlign = 'right';
+        x.fillText(mt[1], L - 10, by + 13);
+        x.fillStyle = mt[2]; x.fillRect(L, by, Math.max(2, val * W), 17);
+        x.fillStyle = C.ink; x.textAlign = 'left';
+        x.fillText(val.toFixed(3), L + val * W + 8, by + 13);
+      });
+    });
+  }
+
+  function drawGenes(C) {
+    var g = ctx2d('ma-gene'), x = g.x;
+    x.clearRect(0, 0, g.W, g.H);
+    var genes = DATA.per_gene_ece_final.genes.slice().sort(function (a, b) { return b.ece - a.ece; }),
+        L = 96, R = 110, W = g.W - L - R, max = 0.30, rowH = 33, top = 22;
+    x.font = '11px ' + MONO; x.fillStyle = C.muted; x.textAlign = 'center';
+    for (var i = 0; i <= 3; i++) {
+      var v = i / 10, px = L + (v / max) * W;
+      x.strokeStyle = C.line; x.beginPath(); x.moveTo(px, top - 6); x.lineTo(px, top + genes.length * rowH); x.stroke();
+      x.fillText(v.toFixed(1).replace('0.', '.'), px, top + genes.length * rowH + 18);
+    }
+    genes.forEach(function (gn, i) {
+      var y = top + i * rowH, bw = (gn.ece / max) * W;
+      x.fillStyle = C.ink; x.font = '12px ' + MONO; x.textAlign = 'right';
+      x.fillText(gn.gene, L - 10, y + 14);
+      x.fillStyle = gn.gene === 'USH2A' ? C.red : C.accent;
+      x.fillRect(L, y, Math.max(2, bw), 16);
+      x.fillStyle = C.ink; x.textAlign = 'left';
+      x.fillText(gn.ece.toFixed(3) + '  (n = ' + gn.n + ')', L + bw + 8, y + 13);
+    });
+    x.fillStyle = C.muted; x.font = '12px ' + SANS; x.textAlign = 'center';
+    x.fillText('ECE of the final model, by gene (lower is better)', L + W / 2, top + genes.length * rowH + 38);
+  }
+
+  function drawAll() {
+    if (!DATA) return;
+    var C = colours(), m = null;
+    DATA.models.forEach(function (mm) { if (mm.id === sel.value) m = mm; });
+    if (!m) m = DATA.models[0];
+    capModel.textContent = 'Curves: ' + m.name + ' · AUROC ' + m.auroc.toFixed(3) + ' · ECE ' + m.ece.toFixed(3) +
+      ' · Brier ' + m.brier.toFixed(3) + ' · Source: ' + m.source;
+    drawReliability(m, C); drawRoc(m, C); drawAblation(C); drawGenes(C);
+  }
+
+  fetch('model_analysis_data.json').then(function (r) { return r.json(); }).then(function (j) {
+    DATA = j;
+    DATA.models.forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m.id; o.textContent = m.name;
+      sel.appendChild(o);
+    });
+    sel.value = 'gbm_iso';
+    var C = colours();
+    document.getElementById('ma-sw-auroc').style.background = C.accent;
+    document.getElementById('ma-sw-ece').style.background = C.amber;
+    document.getElementById('ma-sw-brier').style.background = C.ink2;
+    drawAll();
+  }).catch(function () {
+    capModel.textContent = 'The chart data could not be loaded.';
+  });
+  sel.addEventListener('change', drawAll);
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', drawAll);
+  }
+})();
+</script>
+<!-- provome-build:ask-widget:start -->
+
+<div class="ask-provome" id="ask-provome">
+  <style>
+    .ask-provome{position:fixed;left:18px;bottom:18px;z-index:90;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+    .ask-toggle{background:#0b7a37;color:#fff;border:0;border-radius:980px;padding:12px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(20,40,26,.25)}
+    .ask-toggle:hover{background:#095c2a}
+    .ask-panel{display:none;width:min(380px,calc(100vw - 36px));background:#fff;border:1px solid #d2d2d7;border-radius:18px;box-shadow:0 18px 50px rgba(20,40,26,.22);margin-bottom:10px;overflow:hidden}
+    .ask-head{padding:13px 16px;border-bottom:1px solid #e6e6e8;font-weight:700;font-size:15px;color:#1d1d1f}
+    .ask-head span{display:block;font-weight:400;font-size:12.5px;color:#6e6e73;margin-top:2px}
+    .ask-msgs{max-height:320px;overflow-y:auto;padding:12px 14px}
+    .ask-msg{font-size:14px;line-height:1.5;padding:9px 12px;border-radius:12px;margin-bottom:8px;color:#1d1d1f}
+    .ask-q{background:#e9f6ee;text-align:left}
+    .ask-a{background:#f5f5f7}
+    .ask-src{font-size:12.5px;color:#6e6e73;margin:-2px 0 10px 4px}
+    .ask-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e6e6e8}
+    .ask-input{flex:1;padding:10px 12px;font:inherit;font-size:14px;border:1px solid #d2d2d7;border-radius:10px;color:#1d1d1f}
+    .ask-send{background:#0b7a37;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer}
+  </style>
+  <div class="ask-panel" role="dialog" aria-label="Ask Provome">
+    <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
+    <div class="ask-msgs"></div>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+  </div>
+  <button class="ask-toggle" type="button">Ask Provome</button>
+</div>
+<script src="/provome/assets/ask-provome.js" defer></script>
+
+<!-- provome-build:ask-widget:end -->
+</body>
+</html>
