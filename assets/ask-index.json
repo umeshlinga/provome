@@ -11,7 +11,7 @@
         "expected calibration error",
         "final model"
       ],
-      "answer": "The final model's expected calibration error is ECE 0.025 (AUROC 0.970, Brier 0.062). ECE is computed in 10 equal-width bins as the bin-size-weighted average gap between mean predicted probability and observed fraction pathogenic."
+      "answer": "The GBM+R research model's expected calibration error is ECE 0.025 (AUROC 0.970, Brier 0.062); it is not offered on any paid plan while REVEL's licence is unconfirmed. ECE is computed in 10 equal-width bins as the bin-size-weighted average gap between mean predicted probability and observed fraction pathogenic."
     },
     {
       "id": "recovery-how",
@@ -119,7 +119,7 @@
         "recent batches",
         "on this device"
       ],
-      "answer": "The tools directory lists every usable tool in one place: the variant report (one variant, cited or declined), the batch evidence pack (paste a list, expand a gene, or upload a variant-list file), the variant normaliser (any spelling in — the cleaned form and its universe status out), the gene explorer (one gene's counts, its published calibration where one exists, and its variants), web-agent's live run and public-page mode, and Ask Provome itself. Completed batches are also listed under Recent batches in the visitor's own browser — saved on that device, not on a server."
+      "answer": "The tools directory lists every usable tool in one place: the variant report (one variant, cited or declined), the batch evidence pack (paste a list, expand a gene, or upload a variant-list file), the variant normaliser (any spelling in — the cleaned form and its universe status out), the gene explorer (one gene's counts, its published calibration where one exists, and its variants), and Ask Provome itself. Completed batches are also listed under Recent batches in the visitor's own browser — saved on that device, not on a server."
     },
     {
       "id": "literature",

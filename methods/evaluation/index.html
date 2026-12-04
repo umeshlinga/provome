@@ -244,7 +244,6 @@
     <a class="wordmark" href="/provome/"><img class="brand-mark" src="/provome/assets/brand/provome-logo-3d.webp" alt="Provome" width="38" height="38" />Provome</a>
     <nav class="bar-nav" aria-label="Products">
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
-      <a href="/provome/web-agent/">web-agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
     </nav>
     <a class="bar-btn" href="/provome/">Provome — all products</a>
@@ -281,13 +280,13 @@
       </div>
     </div>
     <div class="table-wrap"><table><thead><tr><th>Category</th><th>Tasks</th><th>Recovery on</th><th>Recovery off</th></tr></thead><tbody><tr><td>Forms &amp; wizards</td><td data-label="Tasks">10</td><td data-label="Recovery on">10/10 (100.0%)</td><td data-label="Recovery off">10/10 (100.0%)</td></tr><tr><td>Tables, lists &amp; cart</td><td data-label="Tasks">6</td><td data-label="Recovery on">6/6 (100.0%)</td><td data-label="Recovery off">6/6 (100.0%)</td></tr><tr><td>Adversarial recovery</td><td data-label="Tasks">9</td><td data-label="Recovery on">9/9 (100.0%)</td><td data-label="Recovery off">0/9 (0.0%)</td></tr><tr><td>Widgets &amp; dialogs</td><td data-label="Tasks">5</td><td data-label="Recovery on">5/5 (100.0%)</td><td data-label="Recovery off">5/5 (100.0%)</td></tr><tr><td>Business workflows</td><td data-label="Tasks">3</td><td data-label="Recovery on">3/3 (100.0%)</td><td data-label="Recovery off">3/3 (100.0%)</td></tr><tr><td>Portal navigation</td><td data-label="Tasks">3</td><td data-label="Recovery on">3/3 (100.0%)</td><td data-label="Recovery off">3/3 (100.0%)</td></tr></tbody></table></div>
-    <p class="table-note">Result of the current evaluation set: recovery on 36/36, recovery off 27/36; adversarial tasks 9/9 with recovery on and 0/9 with it off; controls 27/27 both ways. Full charts and the per-task record are on the <a href="/provome/web-agent/">web-agent page</a>; the ablation is written up in <a href="/provome/articles/recovery-ablation/">the recovery ablation</a>.</p>
+    <p class="table-note">Result of the current evaluation set: recovery on 36/36, recovery off 27/36; adversarial tasks 9/9 with recovery on and 0/9 with it off; controls 27/27 both ways. The per-task record and the run files are not published at present; the ablation is written up in <a href="/provome/articles/recovery-ablation/">the recovery ablation</a>.</p>
   </section>
 
   <section id="scope">
     <div class="sec-head"><h2>Scope</h2></div>
     <p>The evaluation runs against deterministic local fixture pages in headless Chromium — pages styled as real product surfaces (a CRM portal, a store checkout, settings and admin flows) rather than bare HTML. The claims on this site are claims about that suite.</p>
-    <p>Related method pages: <a href="/provome/methods/calibration/">Calibration</a> · <a href="/provome/methods/temporal-evaluation/">Temporal evaluation</a>. Products: <a href="/provome/web-agent/">web-agent</a> · <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>.</p>
+    <p>Related method pages: <a href="/provome/methods/calibration/">Calibration</a> · <a href="/provome/methods/temporal-evaluation/">Temporal evaluation</a>. Product: <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>.</p>
   </section>
 
 <!-- provome-build:m-arch:start -->
@@ -297,7 +296,7 @@
     <div class="items">
       <div class="item">
         <h3>How the systems are built</h3>
-        <p><a href="/provome/web-agent/architecture/">web-agent architecture</a> — the state machine, grounding rules, budgets and the public-page rails, from the code. <a href="/provome/vus-evidence-agent/architecture/">Variant Evidence Agent architecture</a> — retrieval, scoring, calibration, and the cite-or-decline gate enforced in code.</p>
+        <p><a href="/provome/vus-evidence-agent/architecture/">Variant Evidence Agent architecture</a> — retrieval, scoring, calibration, and the cite-or-decline gate enforced in code.</p>
       </div>
     </div>
   </section>
@@ -308,13 +307,11 @@
     <p>Measured systems, reported with their limits: a calibrated Variant Evidence Agent, web-agent evaluated with a recovery ablation, hybrid-perturb-bench, the NGS Pipeline Atlas, and the Multi-Agent Evidence framework.</p>
     <div class="links">
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
-      <a href="/provome/web-agent/">web-agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
       <a href="/provome/methods/evaluation/">Methods — evaluation</a>
       <a href="/provome/methods/calibration/">Methods — calibration</a>
       <a href="/provome/methods/temporal-evaluation/">Methods — temporal evaluation</a>
       <a href="/provome/articles/recovery-ablation/">The recovery ablation</a>
-      <a href="/provome/web-agent/architecture/">web-agent — architecture</a>
       <a href="/provome/vus-evidence-agent/architecture/">Variant Evidence Agent — architecture</a>
       <a href="/provome/tools/">Tools — every usable tool</a>
       <a href="/provome/">Provome — home</a>
