@@ -234,13 +234,13 @@
 </style>
 <!-- provome-build:head:start -->
 <meta name="description" content="What each Provome product accepts as input, its verified capacity, and what it does not take yet: variant lists of 500 per quick batch and 25,000 per queued job, the NGS Pipeline Atlas running where the data lives, and the fixed Norman 2019 Perturb-seq explorer." />
-<link rel="canonical" href="https://provome.github.io/capacity/" />
+<link rel="canonical" href="https://umeshlinga.github.io/provome/capacity/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Provome" />
 <meta property="og:title" content="Capacity — what Provome takes, and how much" />
 <meta property="og:description" content="What each Provome product accepts as input, its verified capacity, and what it does not take yet: variant lists of 500 per quick batch and 25,000 per queued job, the NGS Pipeline Atlas running where the data lives, and the fixed Norman 2019 Perturb-seq explorer." />
-<meta property="og:url" content="https://provome.github.io/capacity/" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Capacity — what Provome takes, and how much", "description": "What each Provome product accepts as input, its verified capacity, and what it does not take yet: variant lists of 500 per quick batch and 25,000 per queued job, the NGS Pipeline Atlas running where the data lives, and the fixed Norman 2019 Perturb-seq explorer.", "url": "https://provome.github.io/capacity/", "publisher": {"@type": "Organization", "name": "Provome"}}</script>
+<meta property="og:url" content="https://umeshlinga.github.io/provome/capacity/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Capacity — what Provome takes, and how much", "description": "What each Provome product accepts as input, its verified capacity, and what it does not take yet: variant lists of 500 per quick batch and 25,000 per queued job, the NGS Pipeline Atlas running where the data lives, and the fixed Norman 2019 Perturb-seq explorer.", "url": "https://umeshlinga.github.io/provome/capacity/", "publisher": {"@type": "Organization", "name": "Provome"}}</script>
 <!-- provome-build:head:end -->
 </head>
 <body>
@@ -252,15 +252,17 @@
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
     </nav>
-    <a class="bar-btn" href="/provome/">Provome — all products</a>
+    <a class="bar-btn" href="/provome/">Provome home</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 <main class="wrap">
   <header class="hero">
     <p class="kicker">Provome · Capacity</p>
     <h1>Capacity</h1>
-    <p class="subtitle">What each product accepts as input, the verified limits, and what it does not take yet — how much Provome takes at a time.</p>
+    <p class="subtitle">What each research system accepts as input, the measured limits, and what it does not take yet — how much Provome takes at a time.</p>
   </header>
 
   <section id="variant-evidence-agent">
@@ -272,14 +274,14 @@
           <p>Variant lists — a gene and a variant in HGVS text, pasted in directly or uploaded as a file (<code>.txt</code> / <code>.csv</code> / <code>.tsv</code>, up to 2 MB).</p>
         </div>
         <div class="part">
-          <span class="part-label">Verified capacity</span>
+          <span class="part-label">Measured capacity</span>
           <p><strong>500</strong> variants in one quick batch; <strong>25,000</strong> in one queued job. A demonstrated full run processed all <strong>27,748</strong> variants of the test universe at about <strong>2,779</strong> variants per second.</p>
-          <p>The scored universe holds 27,748 variants across 3,084 genes (ClinVar, January 2024 freeze). Coverage: the model scores 10,357 of those 27,748 variants (37.3%) — the missense variants with predictor scores — and those receive an evidence summary. The other 17,391 are declined, most of them non-missense variants with no predictor score at all. A decline is always shown as a decline, never dressed up as a result. Extending coverage — splice and non-coding variants — is next on the roadmap.</p>
+          <p>The scored universe holds 27,748 variants across 3,084 genes (ClinVar, January 2024 freeze). Coverage: the production model answers 10,373 of those 27,748 variants (37.4%) — the missense variants with predictor scores — and those receive an evidence summary. The other 17,375 are declined, most of them non-missense variants with no predictor score at all. A decline is always shown as a decline, never dressed up as a result. Extending coverage — splice and non-coding variants — is next on the roadmap.</p>
           <p><strong>Outputs:</strong> a visual dashboard (charts and an evidence heat map), a per-variant evidence pack with a citation on every claim, and exports in PDF, CSV and XLSX.</p>
         </div>
         <div class="part">
           <span class="part-label">Does not take / not yet</span>
-          <p>Raw sequencing files (FASTQ / BAM) — those belong to the NGS Pipeline Atlas. Variants outside the scored universe get a live evidence check or a decline — never an invented score.</p>
+          <p>Raw sequencing files (FASTQ / BAM) — those belong to the NGS Pipeline Atlas. Variants outside the scored universe get an evidence check or a decline — never an invented score.</p>
         </div>
       </div>
     </div>
@@ -293,7 +295,7 @@
           <p>Raw sequencing runs (FASTQ). The Atlas runs where the data already lives — the lab&rsquo;s own cluster or cloud storage — not as a browser upload.</p>
         </div>
         <div class="part">
-          <span class="part-label">Verified capacity</span>
+          <span class="part-label">Measured capacity</span>
           <p><strong>33</strong> real <em>E. coli</em> K-12 sequencing runs processed end to end: <strong>27</strong> passed quality control, and <strong>6</strong> were stopped at the &ge;10&times; coverage gate instead of producing unreliable results. A second full run came out byte-identical. The Atlas is built on Nextflow, the field-standard pipeline engine.</p>
         </div>
         <div class="part">
@@ -327,7 +329,7 @@
           <p>Variant evidence questions in plain words.</p>
         </div>
         <div class="part">
-          <span class="part-label">Verified capacity</span>
+          <span class="part-label">Measured capacity</span>
           <p>Measured head to head against a single agent: both systems scored 1.00 on citation accuracy — the ceiling of that benchmark, so the test cannot separate them — and the multi-agent system cost more. A harder benchmark is needed.</p>
         </div>
       </div>
@@ -342,7 +344,7 @@
           <p>A public web address plus a task in plain words.</p>
         </div>
         <div class="part">
-          <span class="part-label">Verified capacity</span>
+          <span class="part-label">Measured capacity</span>
           <p>At most <strong>2</strong> public runs at a time. In the final evaluation, <strong>36 of 36</strong> tasks completed with guardrails on (95% CI 90.3–100%); the adversarial suite scored <strong>9 of 9</strong> (95% CI 66.4–100%) against 0 of 9 (95% CI 0–33.6%) with guardrails off.</p>
         </div>
       </div>
@@ -404,7 +406,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>

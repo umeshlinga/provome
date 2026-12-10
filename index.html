@@ -227,11 +227,11 @@
   .price-more .benefits{margin:16px 0 0;padding:15px 0 0 18px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
   .price-more .benefits li{margin:5px 0}
 
-  /* Live application embed */
+  /* Research demo embed */
   .app-note{text-align:center;font-size:15px;font-weight:600;color:var(--ink);margin:42px 0 14px}
   .app-fine{text-align:center;font-size:13.5px;color:var(--muted);margin:14px 0 0}
   .app-example-note{font-size:13.5px;color:var(--muted);margin:14px auto 0;max-width:640px}
-  /* Live application — click-to-load facade */
+  /* Research demo — click-to-load facade */
   .app-facade{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-align:left}
   .app-bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
   .app-bar .dot3{width:11px;height:11px;border-radius:50%;background:var(--line-strong);flex:none}
@@ -270,16 +270,18 @@
   <div class="bar-in">
     <a class="wordmark" href="/provome/"><img class="brand-mark" src="/provome/assets/brand/provome-logo-3d.webp" alt="Provome" width="38" height="38" />Provome</a>
     <nav class="bar-nav" aria-label="Site">
-      <a href="#app">Product</a>
+      <a href="#app">Research demo</a>
       <a href="/provome/benchmark/">Benchmark</a>
       <a href="#validation">Validation</a>
-      <a href="#pricing">Pilot</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/research/">Research</a>
       <a href="#builder">About</a>
     </nav>
-    <a class="bar-btn" href="#demo">Book a demo</a>
+    <a class="bar-btn" href="#app">Research demo</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 <main>
   <header class="hero">
@@ -296,8 +298,8 @@
       <h1>Every variant, <span class="grad">judged by its evidence.</span></h1>
       <p class="house">Provome is an evidence agent for rare disease research teams. It gives a calibrated score only where the evidence supports one, cites the record behind every claim, and declines where the evidence is thin. Provome is focused on Human rare-disease variants; the Animal, Plant and Drug Discovery lines are frozen and are not claimed as covered.</p>
       <div class="cta-row">
-        <a class="btn" href="#app">Start free</a>
-        <a class="btn ghost" href="#demo">Book a demo</a>
+        <a class="btn" href="#app">Open the research demo</a>
+        <a class="btn ghost" href="/provome/contact/">Contact</a>
       </div>
       <p class="hero-meta mono tnum">Frozen temporal test set &nbsp;·&nbsp; Every result published in full</p>
     </div>
@@ -305,50 +307,50 @@
   </header>
 
   <div class="wrap">
-  <!-- LIVE APPLICATION -->
-  <section id="app" aria-label="Live application">
-    <p class="sec-eyebrow rv">Live application</p>
-    <h2 class="rv">Run the Variant Evidence Agent — right here</h2>
-    <p class="sec-sub rv">The public demo runs on this page — nothing to install, no account.</p>
-    <p class="app-note">Public demo — please do not upload patient data. Use example or de-identified variants only.</p>
+  <!-- RESEARCH DEMO -->
+  <section id="app" aria-label="Research demo">
+    <p class="sec-eyebrow rv">Research demo</p>
+    <h2 class="rv">Run the Variant Evidence Agent research demo — right here</h2>
+    <p class="sec-sub rv">The research demo runs on this page — nothing to install, no account. It is a research demonstration, not the commercial product: it serves the GBM+R research model, while the production model is the no-REVEL ensemble.</p>
+    <p class="app-note">Research demo — please do not upload patient data. Use example or de-identified variants only.</p>
     <div class="app-facade" id="app-facade">
-      <div class="app-bar" aria-hidden="true"><span class="dot3"></span><span class="dot3"></span><span class="dot3"></span><span>Variant Evidence Agent — live application</span></div>
+      <div class="app-bar" aria-hidden="true"><span class="dot3"></span><span class="dot3"></span><span class="dot3"></span><span>Variant Evidence Agent — research demo</span></div>
       <div class="app-body">
         <p class="app-tag">Every variant, judged by its evidence.</p>
         <div class="app-stats">
-          <div class="app-stat"><b class="tnum">0.970</b><span>AUROC of the GBM+R variant model on scored variants</span></div>
-          <div class="app-stat"><b class="tnum">0.025</b><span>ECE (calibration)</span></div>
-          <div class="app-stat"><b class="tnum">10,357 of 27,748</b><span>variants scored (37.3%)</span></div>
+          <div class="app-stat"><b class="tnum">0.970</b><span>AUROC of the GBM+R research model the demo serves, on the variants it scored</span></div>
+          <div class="app-stat"><b class="tnum">0.025</b><span>ECE (calibration) of the research model</span></div>
+          <div class="app-stat"><b class="tnum">10,357 of 27,748</b><span>variants scored by the research model (37.3%)</span></div>
           <div class="app-stat"><b class="tnum">Declines</b><span>when the evidence is thin</span></div>
         </div>
         <div class="app-actions">
-          <button class="btn" type="button" id="app-launch">Launch the app</button>
+          <button class="btn" type="button" id="app-launch">Launch the demo</button>
           <button class="btn line-btn" type="button" id="app-example">Try an example — no file needed</button>
         </div>
-        <p class="app-example-note">Curated example. On the full test set, 37.3% of variants are summarised (10,357 of 27,748); the rest are declined for insufficient evidence.</p>
+        <p class="app-example-note">Curated example. On the full test set, the research model summarises 37.3% of variants (10,357 of 27,748); the rest are declined for insufficient evidence.</p>
       </div>
     </div>
     <div class="app-frame-wrap" id="app-frame-wrap" hidden>
-      <div class="app-wake" id="app-wake">Waking up the app — the first load can take about 30 seconds.</div>
+      <div class="app-wake" id="app-wake">Waking up the demo — the first load can take about 30 seconds.</div>
     </div>
-    <p class="app-fine"><a href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the app full-screen</a></p>
+    <p class="app-fine"><a href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the demo full-screen</a></p>
     <p class="app-fine">Research Use Only.</p>
-    <p class="app-fine">After a quiet period the app can take up to a minute to wake. It loads on its own — no need to refresh.</p>
+    <p class="app-fine">After a quiet period the demo can take up to a minute to wake. It loads on its own — no need to refresh.</p>
   </section>
 
   <!-- HOW IT WORKS -->
   <section id="methods">
     <p class="sec-eyebrow rv">How it works</p>
     <h2 class="rv">Data in. Pipelines run. Evidence out.</h2>
-    <p class="sec-sub rv">One standard across the product: measure first, publish the result with its limits, and never let a confident-sounding answer outrun its evidence.</p>
+    <p class="sec-sub rv">One standard across the research: measure first, publish the result with its limits, and never let a confident-sounding answer outrun its evidence.</p>
     <div class="flow">
       <div class="flow-step rv"><b>01 · Data in</b><p>Real data, real scale — thousands of variants, dozens of sequencing runs, full task suites. No toy demonstrations.</p></div>
       <div class="flow-step rv" data-d="1"><b>02 · Pipelines run</b><p>Governed, reproducible runs with a frozen test set, so a result can be re-checked instead of merely believed.</p></div>
       <div class="flow-step rv" data-d="2"><b>03 · Evidence out</b><p>Every claim cites its source, or the system declines. Calibration is reported alongside accuracy, because both matter.</p></div>
     </div>
     <div class="method-panel rv">
-      <p class="lead"><strong>The rule behind everything here is cite-or-decline.</strong> A variant report is only as good as the evidence it can point to. When the evidence is thin, declining is the correct answer — and it is the answer the Variant Evidence Agent gives 17,391 times out of 27,748.</p>
-      <p class="lead">Calibration is reported alongside discrimination: the GBM+R model (gradient boosting over AlphaMissense, gene prior and REVEL) reaches AUROC 0.970 with a calibration error of ECE 0.025, measured on the 10,357 variants it scored out of the 27,748 in the frozen temporal test set — a test set the model never trained on.</p>
+      <p class="lead"><strong>The rule behind everything here is cite-or-decline.</strong> A variant report is only as good as the evidence it can point to. When the evidence is thin, declining is the correct answer — and it is the answer the Variant Evidence Agent gives 17,375 times out of 27,748 on the temporal test set.</p>
+      <p class="lead">Calibration is reported alongside discrimination: the production model — the no-REVEL ensemble (AlphaMissense + gene prior, isotonic) — reaches AUROC 0.958 with a calibration error of ECE 0.017, measured on the 10,373 variants it answered out of the 27,748 in the frozen temporal test set — a test set the model never trained on. The research-best model, GBM+R (gradient boosting over AlphaMissense, gene prior and REVEL), reaches AUROC 0.970 with ECE 0.025 on the 10,357 variants it scored; it is a research result, not the product, while REVEL&rsquo;s commercial licence is unconfirmed.</p>
       <div class="cta-row">
         <a class="btn" href="/provome/methods/temporal-evaluation/">Temporal evaluation ›</a>
         <a class="btn ghost" href="/provome/methods/calibration/">Calibration ›</a>
@@ -363,8 +365,8 @@
     <h2 class="rv">Tested on the future, not the training set</h2>
     <p class="sec-sub rv">Most variant tools are tested on data they were tuned on. Provome’s headline numbers come from a temporal split: the model was fitted on ClinVar as frozen in January 2024, and tested on variants whose classifications were made or changed after that freeze — a test set the model never trained on. A temporal split cannot leak the way a random split does.</p>
     <div class="method-panel rv">
-      <p class="lead"><strong>AUROC 0.970</strong>, measured on the 10,357 variants the GBM+R model scored out of the 27,748-variant temporal test set — with a calibration error of <strong>ECE 0.025</strong> on the same scored variants: when the model says 0.80, it is right about 80% of the time.</p>
-      <p class="lead">Coverage is <strong>37.3%</strong>. The model scores the missense variants that carry predictor scores and declines the rest — most of them non-missense variants with no predictor score at all — rather than inventing a probability.</p>
+      <p class="lead"><strong>AUROC 0.958</strong>, measured on the 10,373 variants the production model (the no-REVEL ensemble) answered out of the 27,748-variant temporal test set — with a calibration error of <strong>ECE 0.017</strong> on the same variants: when the model says 0.80, it is right about 80% of the time. The research-best GBM+R model scores AUROC 0.970 with ECE 0.025 on the 10,357 variants it scored; it is a research result, not the product.</p>
+      <p class="lead">Coverage is <strong>37.4%</strong>. The production model answers the missense variants that carry predictor scores and declines the rest — most of them non-missense variants with no predictor score at all — rather than inventing a probability.</p>
       <p class="lead">Every claim in an evidence report cites the record retrieved for it. Where the evidence is too thin to support a claim, the system declines — and the decline is shown as a decline, never dressed up as a result. <strong>Cite-or-decline.</strong></p>
       <div class="cta-row">
         <a class="btn" href="/provome/validation/">Read the full validation ›</a>
@@ -398,7 +400,7 @@
     <div class="flow">
       <div class="flow-step rv"><b>Rare-disease research</b><p>An evidence pack for each candidate variant: a calibrated probability where the evidence supports one, a citation behind every claim, and an explicit decline where it does not — so a researcher starts from the evidence, not from a blank search page.</p></div>
       <div class="flow-step rv" data-d="1"><b>Cohort VUS triage</b><p>Score a batch list in one run: the borderline band (0.40–0.60) surfaces for human review first, and declines stay visible in the dashboard and the exports — the whole cohort triaged, including the honest “not enough evidence” answers.</p></div>
-      <div class="flow-step rv" data-d="2"><b>Biotech target validation</b><p>Gene-level evidence summaries from the variant record, and reproducible pipeline runs through the Atlas — the same code, run again, returning byte-identical results that a reviewer can verify.</p></div>
+      <div class="flow-step rv" data-d="2"><b>Biotech target validation</b><p>Gene-level evidence summaries from the variant record, and reproducible pipeline runs through the NGS Pipeline Atlas research system — the same code, run again, returning byte-identical results that a reviewer can verify.</p></div>
     </div>
     <div class="section-cta rv">
       <div class="cta-row">
@@ -430,101 +432,16 @@
     </div>
   </section>
 
-  <!-- PRICING (COMPACT) -->
+  <!-- PLANS & STATUS -->
   <section id="pricing">
-    <p class="sec-eyebrow rv">Pricing</p>
-    <h2 class="rv">Plans that scale with your variants</h2>
-    <p class="sec-sub rv">Start free. Paid plans open with the first pilot cohort, and pricing is confirmed with you before anything is ever charged.</p>
+    <p class="sec-eyebrow rv">Plans &amp; status</p>
+    <h2 class="rv">No commercial plans are open</h2>
+    <p class="sec-sub rv">Provome is an independent research project. No plans are sold, no accounts are offered, and no pricing is published or validated. Earlier drafts of this page listed prices; they have been withdrawn so that nothing here outruns the project&rsquo;s actual status.</p>
     <div class="method-panel rv" style="margin-top:36px">
-      <p class="lead"><strong>Design partner pilot:</strong> a free Lab plan for 90 days for the first rare disease labs and core facilities, in exchange for honest feedback. Research Use Only. Public or de-identified data only.</p>
-    </div>
-    <div class="price-grid">
-      <details class="price-card price-more rv">
-        <summary>
-          <div class="p-no">FREE</div>
-          <div class="amt">$0</div>
-          <p class="sum">Trying it out — 100 variants per month · 1 seat · Evidence packs (PDF, CSV, XLSX).</p>
-          <span class="see-benefits">See the benefits</span>
-        </summary>
-        <ul class="benefits">
-          <li>Variants per month — 100</li>
-          <li>Seats — 1</li>
-          <li>Evidence packs (PDF, CSV, XLSX) — Yes</li>
-          <li>Saved projects and history — 7 days</li>
-          <li>Shared team workspace — No</li>
-          <li>Re-check alerts on new ClinVar evidence — No</li>
-          <li>API access — No</li>
-          <li>Pipeline runs (FASTQ to VCF) — No</li>
-          <li>Support — Docs</li>
-          <li>Single sign-on (SSO) — No</li>
-        </ul>
-      </details>
-      <details class="price-card price-more rv" data-d="1">
-        <summary>
-          <div class="p-no">RESEARCHER</div>
-          <div class="amt">$79 <span>/ month</span></div>
-          <p class="annual">$63 / month billed annually</p>
-          <p class="sum">Individual researchers — 5,000 variants per month · 1 seat · Unlimited saved projects and history.</p>
-          <span class="see-benefits">See the benefits</span>
-        </summary>
-        <ul class="benefits">
-          <li>Variants per month — 5,000</li>
-          <li>Seats — 1</li>
-          <li>Evidence packs (PDF, CSV, XLSX) — Yes</li>
-          <li>Saved projects and history — Unlimited</li>
-          <li>Shared team workspace — No</li>
-          <li>Re-check alerts on new ClinVar evidence — Monthly</li>
-          <li>API access — No</li>
-          <li>Pipeline runs (FASTQ to VCF) — Credits</li>
-          <li>Support — Email, 2 business days</li>
-          <li>Single sign-on (SSO) — No</li>
-        </ul>
-      </details>
-      <details class="price-card price-more rv" data-d="2">
-        <summary>
-          <div class="p-no">LAB</div>
-          <div class="amt">$499 <span>/ month</span></div>
-          <p class="annual">$399 / month billed annually</p>
-          <p class="sum">Research labs and core facilities — 50,000 variants per month · 5 seats · Shared team workspace · API access.</p>
-          <span class="see-benefits">See the benefits</span>
-        </summary>
-        <ul class="benefits">
-          <li>Variants per month — 50,000</li>
-          <li>Seats — 5 (add more at $49 / seat)</li>
-          <li>Evidence packs (PDF, CSV, XLSX) — Yes</li>
-          <li>Saved projects and history — Unlimited</li>
-          <li>Shared team workspace — Yes</li>
-          <li>Re-check alerts on new ClinVar evidence — Weekly</li>
-          <li>API access — Yes</li>
-          <li>Pipeline runs (FASTQ to VCF) — Credits</li>
-          <li>Support — Email, 1 business day</li>
-          <li>Single sign-on (SSO) — No</li>
-        </ul>
-      </details>
-      <details class="price-card price-more rv" data-d="3">
-        <summary>
-          <div class="p-no">ENTERPRISE</div>
-          <div class="amt">Custom</div>
-          <p class="sum">Biotech, pharma, CROs — Unlimited variants · Unlimited seats · API access with higher limits · Single sign-on (SSO) · Dedicated contact and SLA.</p>
-          <span class="see-benefits">See the benefits</span>
-        </summary>
-        <ul class="benefits">
-          <li>Variants per month — Unlimited</li>
-          <li>Seats — Unlimited</li>
-          <li>Evidence packs (PDF, CSV, XLSX) — Yes</li>
-          <li>Saved projects and history — Unlimited</li>
-          <li>Shared team workspace — Yes</li>
-          <li>Re-check alerts on new ClinVar evidence — Custom</li>
-          <li>API access — Yes, with higher limits</li>
-          <li>Pipeline runs (FASTQ to VCF) — Included allowance</li>
-          <li>Support — Dedicated contact and SLA</li>
-          <li>Single sign-on (SSO) — Yes</li>
-        </ul>
-      </details>
-    </div>
-    <div class="section-cta rv">
+      <p class="lead">The canonical company site — with the current product status and the canonical benchmark record — is at <a href="https://umeshlinga.github.io/provome-website/">umeshlinga.github.io/provome-website</a>. The research demo on this page remains available for research use only.</p>
       <div class="cta-row">
-        <a class="btn ghost" href="/provome/pricing/">See full pricing →</a>
+        <a class="btn" href="/provome/pricing/">Plans &amp; status page</a>
+        <a class="btn ghost" href="/provome/contact/">Contact</a>
       </div>
     </div>
   </section>
@@ -547,22 +464,17 @@
   </section>
 
   <!-- GET STARTED / DEMO -->
-  <section class="trial rv" id="demo" aria-label="Get started">
-    <p class="sec-eyebrow" style="color:rgba(255,255,255,.85)">Get started</p>
-    <h2>Start free. Scale when the work does.</h2>
-    <p>The Variant Evidence Agent runs in public. Open it, run the example variants, and read the evidence pack it returns — every claim cited, every gap shown. Public demo — please do not upload patient data. Use example or de-identified variants only.</p>
+  <section class="trial rv" id="demo" aria-label="Research demo">
+    <p class="sec-eyebrow" style="color:rgba(255,255,255,.85)">Research demo</p>
+    <h2>The research demo is open.</h2>
+    <p>The Variant Evidence Agent research demo runs in public. Open it, run the example variants, and read the evidence pack it returns — every claim cited, every gap shown. The demo serves the GBM+R research model; the production model is the no-REVEL ensemble. Research demo — please do not upload patient data. Use example or de-identified variants only.</p>
     <div class="covers">
-      <p><strong>Book a demo — a 30-minute call, in three parts:</strong></p>
-      <ul>
-        <li><strong>A live run</strong> on de-identified example variants — your own de-identified list, or the public demo sets.</li>
-        <li><strong>The validation method</strong> — the temporal split, the calibration, and the coverage limits, with the numbers behind them.</li>
-        <li><strong>Pilot terms</strong> — how early access works for the first cohort of labs.</li>
-      </ul>
+      <p><strong>Questions, or research collaboration:</strong> the <a href="/provome/contact/" style="color:#fff;text-decoration:underline">Contact page</a> explains what a conversation covers — the validation method, the coverage limits, and the numbers behind them. There are no pilot sales and no early-access plans; Provome is a research project.</p>
     </div>
     <div class="cta-row">
-      <a class="btn" href="#app">Start free — open the public demo</a>
-      <a class="btn line" href="/provome/pricing/">See pricing</a>
-      <a class="btn line" href="mailto:umesh.linga25@gmail.com?subject=Provome%20demo%20request">Email to book</a>
+      <a class="btn" href="#app">Open the research demo</a>
+      <a class="btn line" href="/provome/pricing/">Plans &amp; status</a>
+      <a class="btn line" href="mailto:umesh.linga25@gmail.com?subject=Provome%20enquiry">Email Umesh</a>
       <a class="btn line" href="https://www.linkedin.com/in/umesh-linga-aa8321293" target="_blank" rel="noopener">LinkedIn</a>
     </div>
     <p class="note">Your message goes only to Umesh. Never sold, never added to a mailing list. <a href="/provome/privacy/" style="color:#fff;text-decoration:underline">Privacy</a></p>
@@ -572,15 +484,14 @@
     <p class="name">Provome</p>
     <p>Rare disease variant evidence, with every result published including failures. Not for clinical use.</p>
     <div class="links">
-      <a href="#app">Variant Evidence Agent — live application</a>
+      <a href="#app">Variant Evidence Agent — research demo</a>
       <a href="/provome/benchmark/">Rare Disease Evidence Benchmark</a>
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
       <a href="/provome/methods/temporal-evaluation/">Temporal evaluation</a>
       <a href="/provome/methods/calibration/">Calibration</a>
       <a href="/provome/tools/">Tools — every usable tool</a>
-      <a href="/provome/pricing/">Pricing</a>
-      <a href="/provome/pricing/">FAQ</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/validation/">Validation</a>
       <a href="/provome/use-cases/">Use cases</a>
       <a href="/provome/methods/">Methods</a>
@@ -617,7 +528,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>
@@ -682,7 +593,7 @@
 })();
 </script>
 <script>
-/* Live application — click-to-load. The iframe is created only on first
+/* Research demo — click-to-load. The iframe is created only on first
    activation (a facade button, or any in-page link to #app), so the
    homepage never pays the app's load cost up front. */
 (function(){
@@ -696,7 +607,7 @@
     if (frame) return;
     frame = document.createElement('iframe');
     frame.className = 'app-frame';
-    frame.title = 'Provome Variant Evidence Agent — live application';
+    frame.title = 'Provome Variant Evidence Agent — research demo';
     frame.src = useExample ? BASE + '/?example=demo' : BASE;
     frame.addEventListener('load', function(){
       var blank = false;

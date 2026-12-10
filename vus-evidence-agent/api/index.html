@@ -228,13 +228,13 @@
 </style>
 <!-- provome-build:head:start -->
 <meta name="description" content="The public Variant Evidence Agent API on evidra-variant-evidence-agent.hf.space: endpoints, enforced bounds, and copyable examples with real responses — a frozen, research-use scored universe that declines rather than inventing." />
-<link rel="canonical" href="https://provome.github.io/vus-evidence-agent/api/" />
+<link rel="canonical" href="https://umeshlinga.github.io/provome/vus-evidence-agent/api/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Provome" />
 <meta property="og:title" content="Variant Evidence Agent — API — Provome" />
 <meta property="og:description" content="The public Variant Evidence Agent API on evidra-variant-evidence-agent.hf.space: endpoints, enforced bounds, and copyable examples with real responses — a frozen, research-use scored universe that declines rather than inventing." />
-<meta property="og:url" content="https://provome.github.io/vus-evidence-agent/api/" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "ResearchApplication", "brand": {"@type": "Brand", "name": "Provome"}, "description": "The public Variant Evidence Agent API on evidra-variant-evidence-agent.hf.space: endpoints, enforced bounds, and copyable examples with real responses \u2014 a frozen, research-use scored universe that declines rather than inventing.", "name": "Variant Evidence Agent", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Provome"}, "url": "https://provome.github.io/vus-evidence-agent/api/"}</script>
+<meta property="og:url" content="https://umeshlinga.github.io/provome/vus-evidence-agent/api/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "ResearchApplication", "brand": {"@type": "Brand", "name": "Provome"}, "description": "The public Variant Evidence Agent API on evidra-variant-evidence-agent.hf.space: endpoints, enforced bounds, and copyable examples with real responses \u2014 a frozen, research-use scored universe that declines rather than inventing.", "name": "Variant Evidence Agent", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Provome"}, "url": "https://umeshlinga.github.io/provome/vus-evidence-agent/api/"}</script>
 <!-- provome-build:head:end -->
 </head>
 <body>
@@ -246,21 +246,23 @@
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
     </nav>
-    <a class="bar-btn" href="/provome/">Provome — all products</a>
+    <a class="bar-btn" href="/provome/">Provome home</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 <main class="wrap">
-<p class="notice" style="margin:16px 0;padding:12px 16px;border:1px solid #f0c4c4;background:#fdf3e0;border-radius:12px;font-size:15px">Research demo. The model on this page, GBM+R (AUROC 0.970), uses REVEL scores; while REVEL’s commercial licence is unconfirmed it is not offered on any paid plan. Paid plans run the no-REVEL ensemble (AlphaMissense + gene prior, AUROC 0.958). Research use only; not for clinical use.</p>
+<p class="notice" style="margin:16px 0;padding:12px 16px;border:1px solid #f0c4c4;background:#fdf3e0;border-radius:12px;font-size:15px">Research demo. The model on this page, GBM+R (AUROC 0.970), uses REVEL scores; while REVEL’s commercial licence is unconfirmed it is not the product. The production model is the no-REVEL ensemble (AlphaMissense + gene prior, AUROC 0.958, ECE 0.017). There are no paid plans. Research use only; not for clinical use.</p>
   <header class="hero">
     <p class="kicker">Provome · Variant Evidence Agent — API</p>
     <h1>Variant Evidence Agent — <span>API</span></h1>
-    <p class="subtitle">The public API: endpoints, enforced bounds, and copyable examples with real responses.</p>
+    <p class="subtitle">The research demo API: endpoints, enforced bounds, and copyable examples with real responses. This is a demo interface, not a public product API — Provome&rsquo;s product API is in development and no public endpoint is offered.</p>
   </header>
 
   <section id="base">
     <div class="sec-head"><h2>Base URL and framing</h2></div>
-    <p>Base URL: <code>https://evidra-variant-evidence-agent.hf.space</code>. Responses are JSON. This is a research-use API over a <strong>frozen scored universe</strong>: the 27,748 variants of the temporal test set (train frozen Jan 2024), of which 10,357 are summarised with cited evidence and 17,391 are declined. The served model is GBM+R (gradient boosting + REVEL + isotonic), adopted 2026-10-26 — <code>/api/meta</code> reports it as model version “v3 gradient boosting (GBM+R)”. A variant outside the universe returns “not found” rather than an invented answer — the API never fabricates a score or a summary. Live-evidence lookups (ClinVar / gnomAD / PubMed, retrieved at request time) are labelled as live context and carry no model score.</p>
+    <p>Base URL: <code>https://evidra-variant-evidence-agent.hf.space</code>. Responses are JSON. This is the research demo&rsquo;s API — a demo interface, not a public product API — over a <strong>frozen scored universe</strong>: the 27,748 variants of the temporal test set (train frozen Jan 2024), of which the demo&rsquo;s GBM+R research model summarises 10,357 with cited evidence and declines 17,391. The demo serves GBM+R (gradient boosting + REVEL + isotonic), selected 2026-10-26. The production model is the no-REVEL ensemble (AUROC 0.958); it is not what this demo serves — <code>/api/meta</code> reports it as model version “v3 gradient boosting (GBM+R)”. A variant outside the universe returns “not found” rather than an invented answer — the API never fabricates a score or a summary. Live-evidence lookups (ClinVar / gnomAD / PubMed, retrieved at request time) are labelled as live context and carry no model score.</p>
     <p>Not for clinical use.</p>
   </section>
 
@@ -276,7 +278,7 @@
       <tr><td><code>POST /api/batch-file</code></td><td data-label="Parameters">Multipart file upload, field <code>file</code> (.txt, .csv or .tsv)</td><td data-label="Returns">The same batch result as <code>POST /api/batch</code>, for an uploaded variant list</td></tr>
       <tr><td><code>GET /api/docs</code></td><td data-label="Parameters">—</td><td data-label="Returns">This documentation, served by the API as JSON</td></tr>
     </tbody></table></div>
-    <p><strong>Live-status note (recaptured 2026-10-26).</strong> Every endpoint in the table was exercised against the live service during this page's build and returned the responses excerpted below — including <code>GET /api/variant</code> and <code>GET /api/docs</code>, which returned 404 when this page was first built and are live now. The <code>/api/meta</code> body below is the real current body, captured verbatim.</p>
+    <p><strong>Status note (recaptured 2026-10-26).</strong> Every endpoint in the table was exercised against the demo service during this page's build and returned the responses excerpted below — including <code>GET /api/variant</code> and <code>GET /api/docs</code>, which returned 404 when this page was first built and are served now. The <code>/api/meta</code> body below is the real current body, captured verbatim.</p>
   </section>
 
   <section id="bounds">
@@ -294,15 +296,15 @@
     <div class="sec-head"><h2>Examples — real calls, real responses</h2></div>
     <h3>1 · Single-variant GET — search for one variant</h3>
     <p><code>curl "https://evidra-variant-evidence-agent.hf.space/api/search?q=c.154C"</code></p>
-    <p>Response excerpt (live, 2026-10-26):</p>
+    <p>Response excerpt (from the demo, 2026-10-26):</p>
     <p><code>{"results": [{"allele_id": 45977, "gene": "BRCA1", "name": "NM_007294.4(BRCA1):c.154C&gt;T (p.Leu52Phe)", "will_summarise": true}, {"allele_id": 1030394, "gene": "MEN1", "name": "NM_001370259.2(MEN1):c.154C&gt;G (p.Arg52Gly)", "will_summarise": true}]}</code></p>
-    <p>The full current body of <code>GET /api/meta</code>, captured live on 2026-10-26: <code>{"universe_size": 27748, "gene_count": 3084, "summarised_count": 10357, "declined_count": 17391, "synthesis_enabled": false, "data": {"data_version": "evaluation universe v1", "model_version": "v3 gradient boosting (GBM+R)", "data_version_line": "Data version: evaluation universe v1 · Model: v3 gradient boosting (GBM+R) · ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "scored_universe": "ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "clinvar": "ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "alphamissense": "precomputed scores, CC BY-NC-SA 4.0, linked not redistributed", "revel": "v1.3, public Zenodo record 7072866", "gnomad": "allele frequencies via Ensembl VEP REST; Ensembl-served gnomAD freeze (Ensembl serves its own gnomAD freeze)", "scope": "Not for clinical use."}}</code> — and the same variant's full report, from <code>POST /api/report</code> with body <code>{"gene": "BRCA1", "variant": "c.154C&gt;T"}</code>: verdict “evidence summary (not a clinical classification)”, <code>calibrated_prob_pathogenic: 0.464</code>, citations <code>["AM:17:43106514:G&gt;A", "CLINVAR:allele45977", "GENEPRIOR:BRCA1:frozen2024"]</code>.</p>
+    <p>The full current body of <code>GET /api/meta</code>, captured from the demo on 2026-10-26: <code>{"universe_size": 27748, "gene_count": 3084, "summarised_count": 10357, "declined_count": 17391, "synthesis_enabled": false, "data": {"data_version": "evaluation universe v1", "model_version": "v3 gradient boosting (GBM+R)", "data_version_line": "Data version: evaluation universe v1 · Model: v3 gradient boosting (GBM+R) · ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "scored_universe": "ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "clinvar": "ClinVar monthly release, January 2024 freeze — evaluation universe v1, 27,748 variants", "alphamissense": "precomputed scores, CC BY-NC-SA 4.0, linked not redistributed", "revel": "v1.3, public Zenodo record 7072866", "gnomad": "allele frequencies via Ensembl VEP REST; Ensembl-served gnomAD freeze (Ensembl serves its own gnomAD freeze)", "scope": "Not for clinical use."}}</code> — and the same variant's full report, from <code>POST /api/report</code> with body <code>{"gene": "BRCA1", "variant": "c.154C&gt;T"}</code>: verdict “evidence summary (not a clinical classification)”, <code>calibrated_prob_pathogenic: 0.464</code>, citations <code>["AM:17:43106514:G&gt;A", "CLINVAR:allele45977", "GENEPRIOR:BRCA1:frozen2024"]</code>.</p>
     <h3>2 · Small batch POST — one summarised, one declined</h3>
     <p><code>curl -X POST "https://evidra-variant-evidence-agent.hf.space/api/batch" -H "Content-Type: application/json" -d '{"input": "BRCA1 c.154C&gt;T\nBRCA1 c.5406+5G&gt;T"}'</code></p>
-    <p>Response excerpt (live, 2026-10-26):</p>
+    <p>Response excerpt (from the demo, 2026-10-26):</p>
     <p><code>{"summary": {"total": 2, "summarised": 1, "declined": 1, "live_evidence": 0, "live_not_run": 0, "not_found": 0}, "table": [{"variant": "NM_007294.4(BRCA1):c.154C&gt;T (p.Leu52Phe)", "gene": "BRCA1", "variant_text": "c.154C&gt;T", "status": "summarised", "verdict": "evidence summary (not a clinical classification)", "calibrated_prob_pathogenic": 0.464}, {"variant": "NM_007294.4(BRCA1):c.5406+5G&gt;T", "gene": "BRCA1", "variant_text": "c.5406+5G&gt;T", "status": "declined", "verdict": "insufficient evidence — remains VUS", "calibrated_prob_pathogenic": null}]}</code></p>
     <p>The declined variant carries no probability and no summary — that is the cite-or-decline contract working as designed, over the API exactly as in the application.</p>
-    <p>Product: <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a> · Proof: <a href="/provome/vus-evidence-agent/evaluations/">Evaluations</a> · Tools: <a href="/provome/tools/">Tools directory</a>.</p>
+    <p>Research system: <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a> · Proof: <a href="/provome/vus-evidence-agent/evaluations/">Evaluations</a> · Tools: <a href="/provome/tools/">Tools directory</a>.</p>
   </section>
 
   <footer>
@@ -345,7 +347,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>

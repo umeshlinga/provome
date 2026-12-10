@@ -126,7 +126,7 @@
   .coverage-head b{font-variant-numeric:tabular-nums}
   .bar{display:flex;height:14px;overflow:hidden;border-radius:980px;background:var(--surface-2)}
   .bar i{display:block;height:100%}
-  .bar .reported{background:var(--accent);width:37.3%}
+  .bar .reported{background:var(--accent);width:37.4%}
   .bar .declined{background:repeating-linear-gradient(45deg,var(--line-strong) 0 6px,transparent 6px 12px);width:62.7%}
   .bar-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
@@ -234,14 +234,14 @@
 </style>
 
 <!-- provome-build:head:start -->
-<meta name="description" content="How Provome&rsquo;s GBM+R variant model is measured: a temporal ClinVar split, AUROC 0.970 on the 10,357 scored variants of a 27,748-variant test set, calibration reported alongside accuracy, and every other result published including the losses." />
-<link rel="canonical" href="https://provome.github.io/validation/" />
+<meta name="description" content="How Provome&rsquo;s production variant model (the no-REVEL ensemble, AUROC 0.958) is measured: a temporal ClinVar split, calibration reported alongside accuracy, the GBM+R research model reported alongside, and every other result published including the losses." />
+<link rel="canonical" href="https://umeshlinga.github.io/provome/validation/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Provome" />
 <meta property="og:title" content="Validation — measured on a temporal split" />
-<meta property="og:description" content="How Provome&rsquo;s GBM+R variant model is measured: a temporal ClinVar split, AUROC 0.970 on the 10,357 scored variants of a 27,748-variant test set, calibration reported alongside accuracy, and every other result published including the losses." />
-<meta property="og:url" content="https://provome.github.io/validation/" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Validation \u2014 measured on a temporal split", "description": "How Provome&rsquo;s GBM+R variant model is measured: a temporal ClinVar split, AUROC 0.970 on the 10,357 scored variants of a 27,748-variant test set, calibration reported alongside accuracy, and every other result published including the losses.", "url": "https://provome.github.io/validation/", "isPartOf": {"@type": "WebSite", "name": "Provome", "url": "https://provome.github.io/"}}</script>
+<meta property="og:description" content="How Provome&rsquo;s production variant model (the no-REVEL ensemble, AUROC 0.958) is measured: a temporal ClinVar split, calibration reported alongside accuracy, the GBM+R research model reported alongside, and every other result published including the losses." />
+<meta property="og:url" content="https://umeshlinga.github.io/provome/validation/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Validation \u2014 measured on a temporal split", "description": "How Provome&rsquo;s production variant model (the no-REVEL ensemble, AUROC 0.958) is measured: a temporal ClinVar split, calibration reported alongside accuracy, the GBM+R research model reported alongside, and every other result published including the losses.", "url": "https://umeshlinga.github.io/provome/validation/", "isPartOf": {"@type": "WebSite", "name": "Provome", "url": "https://umeshlinga.github.io/provome/"}}</script>
 <!-- provome-build:head:end -->
 </head>
 <body>
@@ -252,14 +252,16 @@
     <nav class="bar-nav" aria-label="Site">
       <a href="/provome/vus-evidence-agent/">Product</a>
       <a href="/provome/validation/">Validation</a>
-      <a href="/provome/pricing/">Pricing</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/methods/">Methods</a>
       <a href="/provome/capacity/">Capacity</a>
       <a href="/provome/about/">About</a>
     </nav>
-    <a class="bar-btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the live application</a>
+    <a class="bar-btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the research demo</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 <main class="wrap">
   <header class="hero">
@@ -273,34 +275,35 @@
     <p class="lead">The model was fitted on ClinVar as frozen in January 2024, and tested on variants whose classifications were made or changed after that freeze — a test set the model never trained on.</p>
     <p>A random split leaks: the same variant, the same gene, and the same submitter patterns appear on both sides, so the score flatters the model. A temporal split cannot leak that way. It asks the only question a laboratory actually cares about — <strong>does the model hold up on the variants nobody had classified yet?</strong> The full method is on the <a href="/provome/methods/temporal-evaluation/">temporal evaluation page</a>, and the complete per-model results are in the <a href="/provome/vus-evidence-agent/evaluations/">evaluations</a>.</p>
     <div class="stats">
-      <div class="stat"><b>0.970</b><span>AUROC of the GBM+R model, measured on the 10,357 variants it scored out of the 27,748-variant temporal test set</span></div>
-      <div class="stat"><b>0.025</b><span>ECE — expected calibration error on the same scored variants; lower is better</span></div>
-      <div class="stat"><b>0.0625</b><span>Brier score on the same scored variants; lower is better</span></div>
-      <div class="stat"><b>37.3%</b><span>Coverage — 10,357 of 27,748 variants scored; the other 17,391 are declined</span></div>
+      <div class="stat"><b>0.958</b><span>AUROC of the production model (no-REVEL ensemble), measured on the 10,373 variants it answered out of the 27,748-variant temporal test set</span></div>
+      <div class="stat"><b>0.017</b><span>ECE — expected calibration error on the same answered variants; lower is better</span></div>
+      <div class="stat"><b>0.078</b><span>Brier score on the same answered variants; lower is better</span></div>
+      <div class="stat"><b>37.4%</b><span>Coverage — 10,373 of 27,748 variants answered; the other 17,375 are declined</span></div>
     </div>
     <div class="coverage">
-      <div class="coverage-head"><span>Summarised with cited evidence <b>10,357</b></span><span>Declined <b>17,391</b></span></div>
+      <div class="coverage-head"><span>Answered with cited evidence <b>10,373</b></span><span>Declined <b>17,375</b></span></div>
       <div class="bar"><i class="reported"></i><i class="declined"></i></div>
       <div class="bar-legend">
-        <span><i class="dot" style="background:var(--accent)"></i>Summarised — 10,357 (37.3%)</span>
-        <span>Declined — 17,391 (62.7%), most of them non-missense variants with no predictor score at all</span>
+        <span><i class="dot" style="background:var(--accent)"></i>Answered — 10,373 (37.4%)</span>
+        <span>Declined — 17,375 (62.6%), most of them non-missense variants with no predictor score at all</span>
       </div>
     </div>
-    <p>The declined 62.7% is a coverage limit, stated as one: the model scores the missense variants that carry predictor scores, and declines the rest rather than inventing a probability. Extending coverage — splice and non-coding variants — is next on the roadmap.</p>
+    <p>The declined 62.6% is a coverage limit, stated as one: the production model answers the missense variants that carry predictor scores, and declines the rest rather than inventing a probability. Extending coverage — splice and non-coding variants — is next on the roadmap.</p>
+    <p>The canonical pilot record belongs here too: on a frozen pilot of 240 variants run through the full evidence agent, <strong>1</strong> variant was answered correctly, <strong>118</strong> were lookup failures — never found at all, a defect in the lookup step, not an evidence judgement — <strong>121</strong> were found and declined, and <strong>0</strong> were answered wrongly. The full record is on the <a href="/provome/benchmark/#pilot">Benchmark page</a>.</p>
   </section>
 
   <section id="calibration">
     <div class="sec-head"><h2>Calibration, and cite-or-decline</h2></div>
     <p class="lead">A probability is only useful if it means what it says. Calibration is reported alongside discrimination on every result Provome publishes.</p>
-    <p>ECE (expected calibration error) measures the gap between stated probabilities and observed outcomes: when the model says 0.80, is it right about 80% of the time? The GBM+R model reaches AUROC 0.970 with ECE 0.025 on the scored variants. The method, including per-gene calibration, is documented on the <a href="/provome/methods/calibration/">calibration page</a>.</p>
+    <p>ECE (expected calibration error) measures the gap between stated probabilities and observed outcomes: when the model says 0.80, is it right about 80% of the time? The production model (no-REVEL ensemble) reaches AUROC 0.958 with ECE 0.017 on the variants it answered. The research-best model, GBM+R, reaches AUROC 0.970 with ECE 0.025 on the 10,357 variants it scored; it is a research result, not the product. The method, including per-gene calibration, is documented on the <a href="/provome/methods/calibration/">calibration page</a>.</p>
     <p>Every claim in an evidence report cites the record retrieved for it. Where the evidence is too thin to support a claim, the system declines — and the decline is shown as a decline, in the report and in the coverage numbers above, never dressed up as a result.</p>
   </section>
 
   <section id="fallback">
-    <div class="sec-head"><h2>The fallback model</h2></div>
+    <div class="sec-head"><h2>The production model</h2></div>
     <div class="items">
       <div class="item">
-        <p>The current model uses REVEL scores among its inputs. An earlier logistic model that uses <strong>no REVEL at all</strong> scored <strong>AUROC 0.958</strong> on the same temporal test set. That no-REVEL model is the model offered commercially. The GBM+R model is not offered on any plan while REVEL&rsquo;s commercial licence is unconfirmed. See the data-licence note below.</p>
+        <p>The production model is the ensemble that uses <strong>no REVEL at all</strong> (AlphaMissense + gene prior, isotonic): it scored <strong>AUROC 0.958</strong> with ECE 0.017 on the same temporal test set, answering 10,373 variants and declining 17,375. The GBM+R model uses REVEL scores among its inputs and scores higher (AUROC 0.970), but it is a research model only — it is not the product while REVEL&rsquo;s commercial licence is unconfirmed. See the data-licence note below.</p>
       </div>
     </div>
   </section>
@@ -332,7 +335,7 @@
     <div class="sec-head"><h2>Data licences</h2></div>
     <div class="items">
       <div class="item">
-        <p>AlphaMissense predictions &copy; 2023 DeepMind Technologies Limited, used under CC BY 4.0 — commercial use permitted with attribution. ClinVar is public domain. gnomAD is publicly available. REVEL scores are distributed under academic terms; confirming the commercial licence is a pre-launch step, and the platform&rsquo;s no-REVEL model (AUROC 0.958) is the fallback.</p>
+        <p>AlphaMissense predictions &copy; 2023 DeepMind Technologies Limited, used under CC BY 4.0 — commercial use permitted with attribution. ClinVar is public domain. gnomAD is publicly available. REVEL scores are distributed under academic terms; confirming the commercial licence is a pre-launch step, and the production model is the no-REVEL ensemble (AUROC 0.958).</p>
       </div>
     </div>
     <div class="cta-row" style="margin-top:26px">
@@ -351,7 +354,7 @@
       <a href="/provome/methods/temporal-evaluation/">Methods — temporal evaluation</a>
       <a href="/provome/methods/calibration/">Methods — calibration</a>
       <a href="/provome/methods/evaluation/">Methods — evaluation</a>
-      <a href="/provome/pricing/">Pricing</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/validation/">Validation</a>
       <a href="/provome/use-cases/">Use cases</a>
       <a href="/provome/research/">Research</a>
@@ -387,7 +390,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>

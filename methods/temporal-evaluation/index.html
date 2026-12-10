@@ -228,13 +228,13 @@
 </style>
 <!-- provome-build:head:start -->
 <meta name="description" content="Provome temporal evaluation design: ClinVar classifications frozen at the cutoff, tested only on variants reclassified after it." />
-<link rel="canonical" href="https://provome.github.io/methods/temporal-evaluation/" />
+<link rel="canonical" href="https://umeshlinga.github.io/provome/methods/temporal-evaluation/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Provome" />
 <meta property="og:title" content="Temporal evaluation method — Provome" />
 <meta property="og:description" content="Provome temporal evaluation design: ClinVar classifications frozen at the cutoff, tested only on variants reclassified after it." />
-<meta property="og:url" content="https://provome.github.io/methods/temporal-evaluation/" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "ResearchApplication", "brand": {"@type": "Brand", "name": "Provome"}, "description": "Provome temporal evaluation design: ClinVar classifications frozen at the cutoff, tested only on variants reclassified after it.", "name": "Variant Evidence Agent", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Provome"}, "url": "https://provome.github.io/methods/temporal-evaluation/"}</script>
+<meta property="og:url" content="https://umeshlinga.github.io/provome/methods/temporal-evaluation/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "ResearchApplication", "brand": {"@type": "Brand", "name": "Provome"}, "description": "Provome temporal evaluation design: ClinVar classifications frozen at the cutoff, tested only on variants reclassified after it.", "name": "Variant Evidence Agent", "operatingSystem": "Web", "publisher": {"@type": "Organization", "name": "Provome"}, "url": "https://umeshlinga.github.io/provome/methods/temporal-evaluation/"}</script>
 <!-- provome-build:head:end -->
 </head>
 <body>
@@ -246,9 +246,11 @@
       <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>
       <a href="/provome/ngs-pipeline-atlas/">NGS Pipeline Atlas</a>
     </nav>
-    <a class="bar-btn" href="/provome/">Provome — all products</a>
+    <a class="bar-btn" href="/provome/">Provome home</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 <main class="wrap">
   <header class="hero">
@@ -260,7 +262,7 @@
   <section id="design">
     <div class="sec-head"><h2>The freeze/test design</h2></div>
     <p>All data is open and pinned by date, because the temporal split depends on it. Classifications are frozen at the Jan 2024 cutoff. The train set is variants labelled at the cutoff and frozen; the test set is only variants that were uncertain at the cutoff and have since been reclassified — no test label existed at train time. Calibration maps are likewise fitted on train data only and judged against the untouched post-freeze test set.</p>
-    <div class="chart-box"><svg viewBox="0 0 920 470" width="100%" role="img"><rect x="110" y="6" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="6" width="8" height="86" rx="4" fill="#424245"/><text x="146" y="36" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">CLINVAR CUTOFF SNAPSHOT</text><text x="146" y="72" font-size="30" font-weight="700" fill="#1d1d1f">2,366,650</text><text x="420" y="68" font-size="13.5" fill="#424245">GRCh38 rows at the freeze · the current snapshot holds 4,578,190</text><path d="M460 94 l0 22 M448 108 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="126" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="126" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="156" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TRAIN — LABELLED AT THE CUTOFF, FROZEN</text><text x="146" y="192" font-size="30" font-weight="700" fill="#1d1d1f">1,103,657</text><text x="420" y="188" font-size="13.5" fill="#424245">240,752 pathogenic · 862,905 benign</text><path d="M460 214 l0 22 M448 228 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="246" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="246" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="276" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TEST — UNCERTAIN AT THE CUTOFF, RECLASSIFIED AFTER IT</text><text x="146" y="312" font-size="30" font-weight="700" fill="#1d1d1f">27,748</text><text x="420" y="308" font-size="13.5" fill="#424245">8,856 pathogenic · 18,892 benign · no test label existed at train time</text><path d="M460 334 l0 22 M448 348 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="366" width="338" height="86" rx="14" fill="#e9f6ee" stroke="#0b7a37"/><text x="134" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#095c2a">SUMMARISED — CITED EVIDENCE</text><text x="134" y="432" font-size="30" font-weight="700" fill="#1d1d1f">10,357</text><text x="300" y="428" font-size="13.5" fill="#424245">37.3% of the test set</text><rect x="472" y="366" width="338" height="86" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/><text x="496" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#424245">DECLINED — INSUFFICIENT EVIDENCE</text><text x="496" y="432" font-size="30" font-weight="700" fill="#1d1d1f">17,391</text><text x="662" y="428" font-size="13.5" fill="#424245">62.7% — remains VUS</text></svg></div>
+    <div class="chart-box"><svg viewBox="0 0 920 470" width="100%" role="img"><rect x="110" y="6" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="6" width="8" height="86" rx="4" fill="#424245"/><text x="146" y="36" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">CLINVAR CUTOFF SNAPSHOT</text><text x="146" y="72" font-size="30" font-weight="700" fill="#1d1d1f">2,366,650</text><text x="420" y="68" font-size="13.5" fill="#424245">GRCh38 rows at the freeze · the current snapshot holds 4,578,190</text><path d="M460 94 l0 22 M448 108 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="126" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="126" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="156" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TRAIN — LABELLED AT THE CUTOFF, FROZEN</text><text x="146" y="192" font-size="30" font-weight="700" fill="#1d1d1f">1,103,657</text><text x="420" y="188" font-size="13.5" fill="#424245">240,752 pathogenic · 862,905 benign</text><path d="M460 214 l0 22 M448 228 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="246" width="700" height="86" rx="14" fill="#ffffff" stroke="#d2d2d7"/><rect x="110" y="246" width="8" height="86" rx="4" fill="#0b7a37"/><text x="146" y="276" font-size="13" font-weight="600" letter-spacing=".04em" fill="#6e6e73">TEST — UNCERTAIN AT THE CUTOFF, RECLASSIFIED AFTER IT</text><text x="146" y="312" font-size="30" font-weight="700" fill="#1d1d1f">27,748</text><text x="420" y="308" font-size="13.5" fill="#424245">8,856 pathogenic · 18,892 benign · no test label existed at train time</text><path d="M460 334 l0 22 M448 348 l12 10 l12 -10" stroke="#86868b" stroke-width="2.5" fill="none"/><rect x="110" y="366" width="338" height="86" rx="14" fill="#e9f6ee" stroke="#0b7a37"/><text x="134" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#095c2a">ANSWERED — CITED EVIDENCE</text><text x="134" y="432" font-size="30" font-weight="700" fill="#1d1d1f">10,373</text><text x="300" y="428" font-size="13.5" fill="#424245">37.4% of the test set</text><rect x="472" y="366" width="338" height="86" rx="14" fill="#f5f5f7" stroke="#d2d2d7"/><text x="496" y="396" font-size="13" font-weight="600" letter-spacing=".04em" fill="#424245">DECLINED — INSUFFICIENT EVIDENCE</text><text x="496" y="432" font-size="30" font-weight="700" fill="#1d1d1f">17,375</text><text x="662" y="428" font-size="13.5" fill="#424245">62.6% — remains VUS</text></svg></div>
     <p class="chart-cap">Source: <code>data/processed_v2/SPLIT_REPORT.md</code> and <code>docs/validation-dossier.md</code> §2, §5. The cutoff snapshot held 2,366,650 GRCh38 rows; the current snapshot holds 4,578,190. Train: 1,103,657 variants (240,752 pathogenic, 862,905 benign). Test: 27,748 variants (8,856 pathogenic, 18,892 benign).</p>
   </section>
 
@@ -281,8 +283,8 @@
         <p>The Platt calibration failure only appears because the test set is temporal: a calibration map that does not transfer forward in time can still look fine on a random split. On this test set the failure, and then the isotonic improvement, are both visible — see <a href="/provome/methods/calibration/">Calibration</a>.</p>
       </div>
     </div>
-    <p>Of the 27,748 post-freeze reclassifications, the agent summarises 10,357 (37.3%) with cited evidence and declines 17,391 (62.7%) — a decline is a designed output, not an error.</p>
-    <p>Related method pages: <a href="/provome/methods/evaluation/">Evaluation</a> · <a href="/provome/methods/calibration/">Calibration</a>. Product: <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>.</p>
+    <p>Of the 27,748 post-freeze reclassifications, the production model answers 10,373 (37.4%) with cited evidence and declines 17,375 (62.6%) — a decline is a designed output, not an error.</p>
+    <p>Related method pages: <a href="/provome/methods/evaluation/">Evaluation</a> · <a href="/provome/methods/calibration/">Calibration</a>. Research system: <a href="/provome/vus-evidence-agent/">Variant Evidence Agent</a>.</p>
   </section>
 
 <!-- provome-build:m-arch:start -->
@@ -337,7 +339,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>

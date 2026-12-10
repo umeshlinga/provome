@@ -126,7 +126,7 @@
   .coverage-head b{font-variant-numeric:tabular-nums}
   .bar{display:flex;height:14px;overflow:hidden;border-radius:980px;background:var(--surface-2)}
   .bar i{display:block;height:100%}
-  .bar .reported{background:var(--accent);width:37.3%}
+  .bar .reported{background:var(--accent);width:37.4%}
   .bar .declined{background:repeating-linear-gradient(45deg,var(--line-strong) 0 6px,transparent 6px 12px);width:62.7%}
   .bar-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--muted)}
   .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
@@ -239,14 +239,14 @@
 </style>
 
 <!-- provome-build:head:start -->
-<meta name="description" content="Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is live, with a published leaderboard, calibration, abstention and methodology. Results from runs completed October 2026." />
-<link rel="canonical" href="https://provome.github.io/benchmark/" />
+<meta name="description" content="Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is published, with a leaderboard, calibration, abstention and methodology. Results from runs completed October 2026." />
+<link rel="canonical" href="https://umeshlinga.github.io/provome/benchmark/" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Provome" />
 <meta property="og:title" content="Provome Benchmarks" />
-<meta property="og:description" content="Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is live, with a published leaderboard, calibration, abstention and methodology. Results from runs completed October 2026." />
-<meta property="og:url" content="https://provome.github.io/benchmark/" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Provome Benchmarks", "description": "Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is live, with a published leaderboard, calibration, abstention and methodology. Results from runs completed October 2026.", "url": "https://provome.github.io/benchmark/", "isPartOf": {"@type": "WebSite", "name": "Provome", "url": "https://provome.github.io/"}}</script>
+<meta property="og:description" content="Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is published, with a leaderboard, calibration, abstention and methodology. Results from runs completed October 2026." />
+<meta property="og:url" content="https://umeshlinga.github.io/provome/benchmark/" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Provome Benchmarks", "description": "Provome Benchmarks: real, temporal test results for rare disease variant evidence. VariantEvidenceBench is published, with a leaderboard, calibration, abstention and methodology. Results from runs completed October 2026.", "url": "https://umeshlinga.github.io/provome/benchmark/", "isPartOf": {"@type": "WebSite", "name": "Provome", "url": "https://umeshlinga.github.io/provome/"}}</script>
 <!-- provome-build:head:end -->
 </head>
 <body>
@@ -258,27 +258,29 @@
       <a href="/provome/vus-evidence-agent/">Product</a>
       <a href="/provome/benchmark/">Benchmark</a>
       <a href="/provome/validation/">Validation</a>
-      <a href="/provome/pricing/">Pricing</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/methods/">Methods</a>
       <a href="/provome/capacity/">Capacity</a>
       <a href="/provome/about/">About</a>
     </nav>
-    <a class="bar-btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the live application</a>
+    <a class="bar-btn" href="https://evidra-variant-evidence-agent.hf.space" target="_blank" rel="noopener">Open the research demo</a>
   </div>
 </header>
+<div class="annex-banner" role="note" style="background:#e9f6ee;border-bottom:1px solid #0b7a37;padding:10px 20px;text-align:center;font-size:14px;line-height:1.55;color:#1d1d1f"><strong>Research annex.</strong> This site is Provome&rsquo;s research annex. The canonical company site &mdash; with the current product status and the canonical benchmark record &mdash; is at <a href="https://umeshlinga.github.io/provome-website/" style="color:#0b7a37;font-weight:600">umeshlinga.github.io/provome-website</a>. Research use only; not for clinical use.</div>
+
 
 
 <main class="wrap">
   <header class="hero">
     <p class="kicker">Provome &#183; Benchmarks</p>
     <h1>Provome Benchmarks <span>variant evidence for rare disease</span></h1>
-    <p class="subtitle">One live benchmark, run on real data, with the full result published: the scores, the calibration, the coverage, and the declines. No external model results are listed, because none have been run here.</p>
-    <p style="margin-top:18px"><span style="display:inline-block;background:#e8f4ec;color:#0b7a37;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px">VariantEvidenceBench &#183; Live results</span> <span style="display:inline-block;background:#f5f5f7;color:#424245;font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px">Results from runs completed October 2026</span></p>
+    <p class="subtitle">One completed benchmark, run on real data, with the full result published: the scores, the calibration, the coverage, and the declines. No external model results are listed, because none have been run here.</p>
+    <p style="margin-top:18px"><span style="display:inline-block;background:#e8f4ec;color:#0b7a37;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px">VariantEvidenceBench &#183; Published results</span> <span style="display:inline-block;background:#f5f5f7;color:#424245;font-weight:600;font-size:13px;padding:6px 14px;border-radius:999px">Results from runs completed October 2026</span></p>
     <div class="stats">
       <div class="stat"><b>27,748</b><span>variants in the temporal test set, uncertain at the January 2024 freeze and later reclassified</span></div>
-      <div class="stat"><b>0.9705</b><span>AUROC of the GBM+R research model, on the 10,357 variants it scored</span></div>
-      <div class="stat"><b>37.3%</b><span>coverage of the GBM+R model. The rest is declined, not guessed</span></div>
-      <div class="stat"><b>17,391</b><span>variants declined by the GBM+R model under the cite-or-decline bar (62.7%)</span></div>
+      <div class="stat"><b>0.958</b><span>AUROC of the production model (no-REVEL ensemble), on the 10,373 variants it answered</span></div>
+      <div class="stat"><b>37.4%</b><span>coverage of the production model. The rest is declined, not guessed</span></div>
+      <div class="stat"><b>17,375</b><span>variants declined by the production model under the cite-or-decline bar (62.6%)</span></div>
     </div>
   </header>
 
@@ -324,7 +326,7 @@
             <td data-label="AUROC">0.9577</td>
             <td data-label="ECE">0.0169</td>
             <td data-label="Brier">0.0775</td>
-            <td data-label="Status">Earlier model, superseded</td>
+            <td data-label="Status">Production model — the no-REVEL ensemble</td>
           </tr>
           <tr>
             <td data-label="Rank">4</td>
@@ -363,6 +365,7 @@
     <div class="rule-box" style="margin-top:18px">
       <p><strong>Candidate caveat, read before comparing row 6 with row 1.</strong> The overall AUROC, ECE and Brier of the candidate are NOT comparable to the GBM+R line as quality claims: they average over a much larger, differently-composed summarised set. The GBM+R model only ever scores the both-predictor subset. Row 6 is a coverage candidate under evaluation, not a deployed model and not a quality improvement claim.</p>
     </div>
+    <p class="table-note" style="margin-top:16px"><strong>Which row is the product?</strong> The production model is the no-REVEL ensemble (rank 3: AlphaMissense + gene prior, isotonic): AUROC 0.958, ECE 0.017, answering 10,373 of 27,748 variants and declining 17,375. GBM+R (rank 1) is the research-best result; it is not the product and is not commercially offered while REVEL&rsquo;s licence is unconfirmed.</p>
     <p class="table-note" style="margin-top:16px"><strong>Reference baseline, not ranked.</strong> AlphaMissense alone (raw score) on the same temporal test, scored missense variants only: n 10,373, AUROC 0.921, ECE 0.040, Brier 0.113. Source: the earlier single-feature model report in the project record. It is shown so the ensemble rows can be read against the single predictor they build on.</p>
   </section>
 
@@ -370,17 +373,17 @@
     <div class="sec-head"><h2>Abstention and safeguards</h2></div>
     <p class="lead">Reported separately from accuracy, and never averaged into AUROC, ECE or Brier. A system that scores everything can look complete while inventing the missing evidence. This benchmark counts the declines as a result in their own right.</p>
     <div class="coverage">
-      <div class="coverage-head"><span>Live model, full test set</span><b>10,357 scored &#183; 17,391 declined</b></div>
-      <div class="bar" role="img" aria-label="Coverage bar: 37.3 percent scored, 62.7 percent declined"><i class="reported"></i><i class="declined"></i></div>
+      <div class="coverage-head"><span>Production model, full test set</span><b>10,373 answered &#183; 17,375 declined</b></div>
+      <div class="bar" role="img" aria-label="Coverage bar: 37.4 percent answered, 62.6 percent declined"><i class="reported"></i><i class="declined"></i></div>
       <div class="bar-legend">
-        <span><i class="dot" style="background:var(--accent)"></i>Scored, 37.3%</span>
-        <span><i class="dot" style="background:var(--line-strong)"></i>Declined, 62.7%</span>
+        <span><i class="dot" style="background:var(--accent)"></i>Answered, 37.4%</span>
+        <span><i class="dot" style="background:var(--line-strong)"></i>Declined, 62.6%</span>
       </div>
     </div>
     <div class="items">
       <div class="item">
         <h3>The cite-or-decline bar</h3>
-        <p>The GBM+R model gives a probability only where the evidence for that variant meets a minimum bar of 3 evidence items. Below that bar it declines. On this test set it declined 17,391 of 27,748 variants (62.7%). A decline is the correct output where the evidence is thin, and it is published here at the same size as the accuracy numbers.</p>
+        <p>The production model gives a probability only where the evidence for that variant meets a minimum bar of 3 evidence items. Below that bar it declines. On this test set it declined 17,375 of 27,748 variants (62.6%). A decline is the correct output where the evidence is thin, and it is published here at the same size as the accuracy numbers.</p>
       </div>
       <div class="item">
         <h3>A failed lookup is never evidence</h3>
@@ -397,6 +400,23 @@
     </div>
   </section>
 
+  <section id="pilot">
+    <div class="sec-head"><h2>The 240-variant pilot</h2></div>
+    <p class="lead">A second evaluation belongs to the canonical record: a frozen pilot of 240 variants run through the full evidence agent — retrieval, evidence and the cite-or-decline gate, not the benchmark models above. Its result is published here in full, including the failure that dominates it.</p>
+    <div class="stats">
+      <div class="stat"><b>1</b><span>answered correctly</span></div>
+      <div class="stat"><b>118</b><span>lookup failures — the agent&rsquo;s identifier lookup never found the variant; a defect in the lookup step, not an evidence judgement</span></div>
+      <div class="stat"><b>121</b><span>found, and declined on the evidence</span></div>
+      <div class="stat"><b>0</b><span>answered wrongly</span></div>
+    </div>
+    <div class="items">
+      <div class="item">
+        <h3>Why the 118 are reported separately</h3>
+        <p>A lookup failure is not a decline on evidence: the variant was never retrieved, so no evidence was weighed. Counting those 118 as evidence-based declines would flatter the system, so the pilot record keeps the categories apart — 1 answered correctly, 118 never found, 121 found and declined, 0 answered wrongly. This pilot is the canonical small-set record for the agent; the benchmark above is the canonical record for the models.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="inventory">
     <div class="sec-head"><h2>Benchmark inventory</h2></div>
     <p>Every benchmark Provome is building, with its honest status. In-build benchmarks have no scores, and none are shown for them.</p>
@@ -407,7 +427,7 @@
           <tr>
             <td>VariantEvidenceBench</td>
             <td data-label="What it measures">Calibrated pathogenicity probability, or a decline, for variants uncertain at the January 2024 freeze, graded on later ClinVar reclassifications</td>
-            <td data-label="Status">Live</td>
+            <td data-label="Status">Published</td>
             <td data-label="Results">Leaderboard above</td>
           </tr>
           <tr>
@@ -455,7 +475,7 @@
           <li><strong>Labels are partly predictor-influenced.</strong> Post-cutoff reclassification labels are themselves partly influenced by predictor scores. This inflates the apparent performance of all rows, the live row included, and it is stated here rather than corrected away.</li>
           <li><strong>Small tranches are not interpretable.</strong> The AM-only test cell in the candidate run has n of 16. Its metrics are reported in the run record for completeness and are not interpretable at that size, so no row for it appears in the leaderboard. The T2 row, at n 666, is labelled adopt with caution for the same reason.</li>
           <li><strong>T3 sees less signal.</strong> Tranche T3 discrimination is inherently weaker than the missense predictor tranches, because allele frequency, consequence and a gene prior cannot see missense-specific signal. Its numbers are published as they are.</li>
-          <li><strong>Coverage and quality trade off.</strong> The GBM+R model scores 37.3% of the test set. The candidate stack reaches 99.5% coverage on a differently composed set. Higher coverage is not, by itself, a better model.</li>
+          <li><strong>Coverage and quality trade off.</strong> The production model answers 37.4% of the test set; the GBM+R research model scores 37.3% of it. The candidate stack reaches 99.5% coverage on a differently composed set. Higher coverage is not, by itself, a better model.</li>
         </ul>
       </div>
     </div>
@@ -465,7 +485,7 @@
     <div class="sec-head"><h2>Data updated and citation</h2></div>
     <p><strong>Data updated:</strong> results from runs completed October 2026. The test protocol, the frozen training set and the test set are unchanged from those runs. When a new run is published, this page will show its date and keep the earlier results visible.</p>
     <h3>Suggested citation</h3>
-    <div class="cite-box">Linga, U. (2026). Provome Benchmarks: VariantEvidenceBench, variant evidence for rare disease. Provome. https://provome.github.io/benchmark/</div>
+    <div class="cite-box">Linga, U. (2026). Provome Benchmarks: VariantEvidenceBench, variant evidence for rare disease. Provome. https://umeshlinga.github.io/provome/benchmark/</div>
     <p style="margin-top:16px">Rare disease labs and core facilities who want to work with these benchmarks as design partners can <a href="/provome/contact/">contact Provome</a>. Research Use Only. Not for clinical use.</p>
   </section>
 
@@ -479,7 +499,7 @@
       <a href="/provome/methods/temporal-evaluation/">Methods — temporal evaluation</a>
       <a href="/provome/methods/calibration/">Methods — calibration</a>
       <a href="/provome/methods/evaluation/">Methods — evaluation</a>
-      <a href="/provome/pricing/">Pricing</a>
+      <a href="/provome/pricing/">Plans &amp; status</a>
       <a href="/provome/validation/">Validation</a>
       <a href="/provome/use-cases/">Use cases</a>
       <a href="/provome/research/">Research</a>
@@ -515,7 +535,7 @@
   <div class="ask-panel" role="dialog" aria-label="Ask Provome">
     <div class="ask-head">Ask Provome<span>Answers come only from this site's pages, with the source page named.</span></div>
     <div class="ask-msgs"></div>
-    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the products, methods, results…" aria-label="Ask about the products, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
+    <form class="ask-form"><input class="ask-input" type="text" placeholder="Ask about the research, methods, results…" aria-label="Ask about the research, methods, results" /><button class="ask-send" type="submit">Ask</button></form>
   </div>
   <button class="ask-toggle" type="button">Ask Provome</button>
 </div>
